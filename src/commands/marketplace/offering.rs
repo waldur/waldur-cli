@@ -158,6 +158,7 @@ pub struct OfferingListArgs {
             "slug",
             "software_catalogs",
             "state",
+            "supplier_details",
             "tags",
             "thumbnail",
             "total_cost",
