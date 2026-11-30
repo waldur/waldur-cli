@@ -51,6 +51,8 @@ const FILTER_SPEC: &[(&str, crate::filter::FilterKind)] = &[
 ];
 const RESOURCE_WEB_PATH: &str = "/resource-details/{uuid}";
 const PROVISION_SKELETON: &str = "{\n  \"accepting_terms_of_service\": true,\n  \"attributes\": {\n    \"description\": null,\n    \"name\": null\n  },\n  \"callback_url\": null,\n  \"limits\": null,\n  \"offering\": \"\",\n  \"plan\": null,\n  \"project\": \"\",\n  \"request_comment\": null,\n  \"slug\": null,\n  \"spending_limits\": null,\n  \"start_date\": null\n}";
+const ESTIMATE_LIMIT_CHANGE_SKELETON: &str = "{\n  \"limits\": {}\n}";
+const ESTIMATE_LIMIT_CHANGE_REQUEST_SCHEMA: &str = "{\"properties\":{\"limits\":{\"type\":\"object\"}},\"required\":[\"limits\"],\"type\":\"object\"}";
 const REVEAL_OPTION_SECRET_SKELETON: &str = "{\n  \"option_name\": \"\"\n}";
 const REVEAL_OPTION_SECRET_REQUEST_SCHEMA: &str = "{\"properties\":{\"option_name\":{\"type\":\"string\"}},\"required\":[\"option_name\"],\"type\":\"object\"}";
 const SET_OPTION_SECRET_SKELETON: &str = "{\n  \"option_name\": \"\",\n  \"value\": \"\"\n}";
@@ -70,6 +72,8 @@ pub enum ResourceCommand {
     Terminate(ResourceTerminateArgs),
     ///Wait for a --jmespath condition on marketplace resources (provision/terminate any offering)
     Wait(ResourceWaitArgs),
+    ///Estimate limit change marketplace resources (provision/terminate any offering)
+    EstimateLimitChange(ResourceEstimateLimitChangeArgs),
     ///Order period usage marketplace resources (provision/terminate any offering)
     OrderPeriodUsage(ResourceOrderPeriodUsageArgs),
     ///Reveal option secret marketplace resources (provision/terminate any offering)
@@ -321,6 +325,35 @@ pub struct ResourceWaitArgs {
     pub interval: u64,
 }
 #[derive(clap::Args, Debug)]
+#[command(
+    group(
+        clap::ArgGroup::new(
+            "resource_estimate_limit_change_body"
+        ).required(true).args(["request", "request_file", "generate_skeleton"])
+    )
+)]
+pub struct ResourceEstimateLimitChangeArgs {
+    pub uuid: Option<String>,
+    /// Request body as inline JSON. Use --generate-skeleton for
+    /// a template, or --request-file to read it from a file.
+    #[arg(long)]
+    pub request: Option<String>,
+    /// Read the request body from a JSON or YAML file (e.g. a
+    /// filled-in --generate-skeleton template).
+    #[arg(long, value_name = "PATH")]
+    pub request_file: Option<std::path::PathBuf>,
+    /// Print a fillable request-body template and exit, instead
+    /// of sending a request (json or yaml; default json).
+    #[arg(
+        long,
+        value_enum,
+        num_args = 0..= 1,
+        default_missing_value = "json",
+        value_name = "FORMAT"
+    )]
+    pub generate_skeleton: Option<crate::request::SkeletonFormat>,
+}
+#[derive(clap::Args, Debug)]
 pub struct ResourceOrderPeriodUsageArgs {
     /// UUID(s) to operate on. Omit to read them from stdin instead,
     /// one per line -- either a bare UUID or a JSON object with a
@@ -562,6 +595,39 @@ pub async fn run(
                     format,
                 )
                 .await?;
+        }
+        ResourceCommand::EstimateLimitChange(args) => {
+            if let Some(fmt) = args.generate_skeleton {
+                crate::request::print_skeleton(ESTIMATE_LIMIT_CHANGE_SKELETON, fmt)?;
+                return Ok(());
+            }
+            let body = crate::request::load_body(
+                args.request.as_deref(),
+                args.request_file.as_deref(),
+            )?;
+            crate::request::validate_request_body(
+                ESTIMATE_LIMIT_CHANGE_REQUEST_SCHEMA,
+                &body,
+            )?;
+            let uuid = args
+                .uuid
+                .as_deref()
+                .context("this command requires a <uuid> argument")?;
+            let path = format!(
+                "{}{}{}", "/api/marketplace-resources/", uuid, "/estimate_limit_change/"
+            );
+            if dry_run {
+                return crate::output::print_dry_run("POST", &path, Some(&body), format);
+            }
+            let result = crate::http::call_one(
+                    base_url,
+                    token,
+                    reqwest::Method::POST,
+                    &path,
+                    Some(&body),
+                )
+                .await?;
+            crate::output::print_result(&result, COLUMNS, format)?;
         }
         ResourceCommand::OrderPeriodUsage(args) => {
             let uuids = crate::batch::resolve_uuids(args.uuid)?;
