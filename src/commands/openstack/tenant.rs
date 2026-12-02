@@ -93,6 +93,8 @@ pub struct TenantListArgs {
             "customer_name",
             "customer_native_name",
             "customer_uuid",
+            "default_external_network_id",
+            "default_external_network_source",
             "default_volume_type_name",
             "description",
             "error_message",
