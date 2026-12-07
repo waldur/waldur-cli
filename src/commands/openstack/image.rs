@@ -47,6 +47,14 @@ pub struct ImageListArgs {
 pub struct ImageGetArgs {
     pub uuid: String,
 }
+impl ImageCommand {
+    /// Whether this command talks to the API. `false` only for
+    /// `--generate-skeleton`, which prints a template and needs no
+    /// API URL or token.
+    pub fn needs_api(&self) -> bool {
+        true
+    }
+}
 pub async fn run(
     base_url: &str,
     token: Option<&str>,

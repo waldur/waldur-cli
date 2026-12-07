@@ -338,6 +338,12 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
         Commands::Group(cmd) => *cmd,
     };
 
+    // `--generate-skeleton` only prints a request template, so it must work
+    // before `login` too: no API URL, token or project to resolve.
+    if !command.needs_api() {
+        return cli::dispatch("", None, None, cli.dry_run, command, cli.format).await;
+    }
+
     let config = config::Config::resolve(cli.api_url, cli.token, cli.project, &profile)?;
     cli::dispatch(
         &config.api_url,

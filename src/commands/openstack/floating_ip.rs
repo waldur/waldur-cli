@@ -207,6 +207,17 @@ pub struct FloatingIpUnlinkArgs {
     /// works without an intermediate `jq -r .uuid`.
     pub uuid: Vec<String>,
 }
+impl FloatingIpCommand {
+    /// Whether this command talks to the API. `false` only for
+    /// `--generate-skeleton`, which prints a template and needs no
+    /// API URL or token.
+    pub fn needs_api(&self) -> bool {
+        match self {
+            FloatingIpCommand::AttachToPort(args) => args.generate_skeleton.is_none(),
+            _ => true,
+        }
+    }
+}
 pub async fn run(
     base_url: &str,
     token: Option<&str>,

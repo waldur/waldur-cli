@@ -95,6 +95,52 @@ pub enum AuthCommand {
     #[command(subcommand)]
     SshKey(crate::commands::auth::ssh_key::SshKeyCommand),
 }
+impl GroupCommand {
+    /// Whether the selected command talks to the API. main.rs resolves
+    /// the API URL and token only when it does, so `--generate-skeleton`
+    /// works before `waldur-cli login`.
+    pub fn needs_api(&self) -> bool {
+        match self {
+            GroupCommand::Openstack(cmd) => {
+                match cmd {
+                    OpenstackCommand::Tenant(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Instance(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Volume(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Network(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Subnet(cmd) => cmd.needs_api(),
+                    OpenstackCommand::SecurityGroup(cmd) => cmd.needs_api(),
+                    OpenstackCommand::FloatingIp(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Router(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Port(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Flavor(cmd) => cmd.needs_api(),
+                    OpenstackCommand::Image(cmd) => cmd.needs_api(),
+                }
+            }
+            GroupCommand::Team(cmd) => {
+                match cmd {
+                    TeamCommand::Customer(cmd) => cmd.needs_api(),
+                    TeamCommand::Project(cmd) => cmd.needs_api(),
+                    TeamCommand::User(cmd) => cmd.needs_api(),
+                    TeamCommand::Role(cmd) => cmd.needs_api(),
+                }
+            }
+            GroupCommand::Marketplace(cmd) => {
+                match cmd {
+                    MarketplaceCommand::Offering(cmd) => cmd.needs_api(),
+                    MarketplaceCommand::Resource(cmd) => cmd.needs_api(),
+                    MarketplaceCommand::Order(cmd) => cmd.needs_api(),
+                    MarketplaceCommand::ApiKey(cmd) => cmd.needs_api(),
+                }
+            }
+            GroupCommand::Auth(cmd) => {
+                match cmd {
+                    AuthCommand::PersonalAccessToken(cmd) => cmd.needs_api(),
+                    AuthCommand::SshKey(cmd) => cmd.needs_api(),
+                }
+            }
+        }
+    }
+}
 pub async fn dispatch(
     base_url: &str,
     token: Option<&str>,
