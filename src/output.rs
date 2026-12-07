@@ -132,7 +132,23 @@ pub fn print_dry_run(
     Ok(())
 }
 
+/// The columns to render `json` with. Normally the resource's own `columns`,
+/// but most actions answer with a body of their own, such as
+/// `{"status": "attaching was scheduled"}`, which has none of the resource's
+/// fields. Rendering that through `columns` would print a row of dashes and
+/// hide the message, so a single object that has none of `columns` is shown
+/// by its own fields instead.
+fn effective_columns<'a>(json: &'a serde_json::Value, columns: &[&'a str]) -> Vec<&'a str> {
+    if let serde_json::Value::Object(object) = json {
+        if !object.is_empty() && !columns.iter().any(|col| object.contains_key(*col)) {
+            return object.keys().map(String::as_str).collect();
+        }
+    }
+    columns.to_vec()
+}
+
 fn print_tsv(json: &serde_json::Value, columns: &[&str]) {
+    let columns = effective_columns(json, columns);
     let rows: Vec<&serde_json::Value> = match json {
         serde_json::Value::Array(items) => items.iter().collect(),
         serde_json::Value::Null => Vec::new(),
@@ -157,6 +173,7 @@ fn tsv_escape(s: &str) -> String {
 }
 
 fn print_table(json: &serde_json::Value, columns: &[&str]) {
+    let columns = effective_columns(json, columns);
     let rows: Vec<&serde_json::Value> = match json {
         serde_json::Value::Array(items) => items.iter().collect(),
         serde_json::Value::Null => Vec::new(),
@@ -165,7 +182,7 @@ fn print_table(json: &serde_json::Value, columns: &[&str]) {
 
     let mut table = Table::new();
     table.load_preset(UTF8_FULL);
-    table.set_header(columns);
+    table.set_header(&columns);
 
     for row in &rows {
         let cells: Vec<String> = columns.iter().map(|col| cell_text(row, col)).collect();
@@ -183,5 +200,46 @@ fn cell_text(row: &serde_json::Value, column: &str) -> String {
         None | Some(serde_json::Value::Null) => "-".to_string(),
         Some(serde_json::Value::String(s)) => s.clone(),
         Some(other) => other.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::effective_columns;
+    use serde_json::json;
+
+    const COLUMNS: &[&str] = &["uuid", "address", "state"];
+
+    #[test]
+    fn action_status_body_is_shown_by_its_own_fields() {
+        let body = json!({"status": "attaching was scheduled"});
+        assert_eq!(effective_columns(&body, COLUMNS), vec!["status"]);
+    }
+
+    #[test]
+    fn resource_keeps_its_columns() {
+        let resource =
+            json!({"uuid": "u1", "address": "203.0.113.10", "state": "OK", "port": null});
+        assert_eq!(effective_columns(&resource, COLUMNS), COLUMNS.to_vec());
+    }
+
+    #[test]
+    fn resource_with_some_columns_null_keeps_its_columns() {
+        // A resource fetched with --fields, or with empty fields, is still the resource.
+        let resource = json!({"uuid": "u1", "address": null});
+        assert_eq!(effective_columns(&resource, COLUMNS), COLUMNS.to_vec());
+    }
+
+    #[test]
+    fn lists_keep_the_columns_even_when_empty() {
+        assert_eq!(effective_columns(&json!([]), COLUMNS), COLUMNS.to_vec());
+        let list = json!([{"status": "x"}]);
+        assert_eq!(effective_columns(&list, COLUMNS), COLUMNS.to_vec());
+    }
+
+    #[test]
+    fn empty_object_and_null_keep_the_columns() {
+        assert_eq!(effective_columns(&json!({}), COLUMNS), COLUMNS.to_vec());
+        assert_eq!(effective_columns(&json!(null), COLUMNS), COLUMNS.to_vec());
     }
 }
