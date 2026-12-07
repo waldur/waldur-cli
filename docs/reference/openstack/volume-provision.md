@@ -28,7 +28,7 @@ waldur-cli openstack volume provision --generate-skeleton
 Then fill it in and submit:
 
 ```bash
-waldur-cli openstack volume provision --request '{"accepting_terms_of_service":true,"attributes":{"availability_zone":null,"description":null,"image":null,"name":"","size":null,"type":null},"callback_url":null,"limits":null,"offering":"","plan":null,"project":"","request_comment":null,"slug":null,"start_date":null,"type":null}'
+waldur-cli openstack volume provision --request '{"accepting_terms_of_service":true,"attributes":{"availability_zone":null,"description":null,"image":null,"name":"","size":null,"type":null},"callback_url":null,"limits":null,"offering":"","plan":null,"project":"","request_comment":null,"slug":null,"spending_limits":null,"start_date":null}'
 ```
 
 Fire-and-forget, checking on it later from the printed order UUID:

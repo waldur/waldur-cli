@@ -10,8 +10,9 @@ waldur-cli team role list [OPTIONS]
 
 | Flag | Type | Description |
 | --- | --- | --- |
-| `--filter KEY=VALUE` | repeatable | Server-side filter. Valid keys: `description` (string), `is_active` (boolean), `name` (string). |
-| `--fields FIELDS` | string | Fetch only these fields from the server (comma-separated). Valid: content_type, description, description_ar, description_cs, description_da, description_de, description_en, description_es, description_et, description_fr, description_it, description_lt, description_lv, description_nb, description_ru, description_sv, is_active, is_system_role, name, permissions, users_count, uuid. |
+| `--filter KEY=VALUE` | repeatable | Server-side filter. Valid keys: `available_for_customer` (string), `content_type` (string), `description` (string), `include_concealed` (boolean), `is_active` (boolean), `is_system_role` (boolean), `name` (string), `query` (string). |
+| `--fields FIELDS` | string | Fetch only these fields from the server (comma-separated). Valid: content_type, customer_name, customer_uuid, description, description_ar, description_bg, description_cs, description_da, description_de, description_el, description_en, description_en_gb, description_es, description_et, description_fr, description_hr, description_it, description_km, description_lt, description_lv, description_mk, description_nb, description_ru, description_sl, description_sq, description_sv, is_active, is_system_role, name, permissions, template_name, template_uuid, users_count, uuid. |
+| `--order FIELDS` | string | Sort server-side (comma-separated, `-` prefix for descending). Valid: -is_active, -name, -origin, -scope, -users_count, is_active, name, origin, scope, users_count. |
 | `--jmespath EXPR` | string | Reshape the already-fetched result client-side (https://jmespath.org). |
 | `--limit N` | integer | Stop after this many items. |
 | `--format FORMAT` | string | table, json, tsv, toon, or ndjson. |
@@ -26,6 +27,12 @@ Project just the columns you need, client-side:
 
 ```bash
 waldur-cli team role list --jmespath '[].[uuid, name]'
+```
+
+Smallest/first result matching a filter, sorted server-side:
+
+```bash
+waldur-cli team role list --order is_active --limit 1
 ```
 
 ## Global options

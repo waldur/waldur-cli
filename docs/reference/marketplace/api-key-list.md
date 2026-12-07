@@ -1,0 +1,40 @@
+# `waldur-cli marketplace api-key list`
+
+List resource api keys (credentials issued for a marketplace resource).
+
+## Usage
+
+```bash
+waldur-cli marketplace api-key list [OPTIONS]
+```
+
+| Flag | Type | Description |
+| --- | --- | --- |
+| `--filter KEY=VALUE` | repeatable | Server-side filter. Valid keys: `customer_uuid` (string), `has_pending_action` (boolean), `modified_before` (string), `offering_uuid` (string), `paused_by_limit` (boolean), `pending_action` (string), `project_uuid` (string), `provider_uuid` (string), `resource_uuid` (string), `state` (string), `user_uuid` (string). |
+| `--fields FIELDS` | string | Fetch only these fields from the server (comma-separated). |
+| `--order FIELDS` | string | Sort server-side (comma-separated, `-` prefix for descending). Valid: -created, -estimated_cost, -issued_at, -state, created, estimated_cost, issued_at, state. |
+| `--jmespath EXPR` | string | Reshape the already-fetched result client-side (https://jmespath.org). |
+| `--limit N` | integer | Stop after this many items. |
+| `--format FORMAT` | string | table, json, tsv, toon, or ndjson. |
+
+## Examples
+
+```bash
+waldur-cli marketplace api-key list --filter state=OK --fields uuid,client_id --format json
+```
+
+Project just the columns you need, client-side:
+
+```bash
+waldur-cli marketplace api-key list --jmespath '[].[uuid, client_id]'
+```
+
+Smallest/first result matching a filter, sorted server-side:
+
+```bash
+waldur-cli marketplace api-key list --order created --limit 1
+```
+
+## Global options
+
+Every command also accepts `--api-url`, `--token`, `--profile`, `--format`, and `--debug`; mutating commands additionally accept `--dry-run`. See [Getting started](../../1-getting-started.md) for what each does.

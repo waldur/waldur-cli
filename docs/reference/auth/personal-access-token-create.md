@@ -25,7 +25,7 @@ waldur-cli auth personal-access-token create --generate-skeleton
 Then fill it in and submit:
 
 ```bash
-waldur-cli auth personal-access-token create --request '{"allowed_scopes":null,"expires_at":"","name":"","scopes":[""]}'
+waldur-cli auth personal-access-token create --request '{"allowed_networks":null,"allowed_scopes":null,"expires_at":"","name":"","scopes":[""]}'
 ```
 
 ## Global options
