@@ -10,6 +10,7 @@
 - [list](./floating-ip-list.md)
 - [get](./floating-ip-get.md)
 - [delete](./floating-ip-delete.md)
+- [attach-to-port](./floating-ip-attach-to-port.md)
 - [detach-from-port](./floating-ip-detach-from-port.md)
 - [set-ok](./floating-ip-set-ok.md)
 - [unlink](./floating-ip-unlink.md)
