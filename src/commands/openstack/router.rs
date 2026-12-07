@@ -310,6 +310,23 @@ pub struct RouterSetRoutesArgs {
     )]
     pub generate_skeleton: Option<crate::request::SkeletonFormat>,
 }
+impl RouterCommand {
+    /// Whether this command talks to the API. `false` only for
+    /// `--generate-skeleton`, which prints a template and needs no
+    /// API URL or token.
+    pub fn needs_api(&self) -> bool {
+        match self {
+            RouterCommand::Create(args) => args.generate_skeleton.is_none(),
+            RouterCommand::AddRouterInterface(args) => args.generate_skeleton.is_none(),
+            RouterCommand::RemoveRouterInterface(args) => {
+                args.generate_skeleton.is_none()
+            }
+            RouterCommand::SetExternalGateway(args) => args.generate_skeleton.is_none(),
+            RouterCommand::SetRoutes(args) => args.generate_skeleton.is_none(),
+            _ => true,
+        }
+    }
+}
 pub async fn run(
     base_url: &str,
     token: Option<&str>,

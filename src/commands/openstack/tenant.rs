@@ -385,6 +385,22 @@ pub struct TenantUnlinkArgs {
     /// works without an intermediate `jq -r .uuid`.
     pub uuid: Vec<String>,
 }
+impl TenantCommand {
+    /// Whether this command talks to the API. `false` only for
+    /// `--generate-skeleton`, which prints a template and needs no
+    /// API URL or token.
+    pub fn needs_api(&self) -> bool {
+        match self {
+            TenantCommand::Update(args) => args.generate_skeleton.is_none(),
+            TenantCommand::Provision(args) => args.generate_skeleton.is_none(),
+            TenantCommand::CreateFloatingIp(args) => args.generate_skeleton.is_none(),
+            TenantCommand::CreateNetwork(args) => args.generate_skeleton.is_none(),
+            TenantCommand::CreateSecurityGroup(args) => args.generate_skeleton.is_none(),
+            TenantCommand::CreateServerGroup(args) => args.generate_skeleton.is_none(),
+            _ => true,
+        }
+    }
+}
 pub async fn run(
     base_url: &str,
     token: Option<&str>,
