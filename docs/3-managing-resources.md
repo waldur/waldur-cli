@@ -66,7 +66,8 @@ waldur-cli team customer create --request-file customer.yaml
 
 `--request`, `--request-file`, and `--generate-skeleton` are mutually exclusive, and exactly
 one is required. For `update`, `--generate-skeleton` works **without** a `<uuid>` — you're
-asking about the schema, not a specific resource.
+asking about the schema, not a specific resource. It doesn't call the API either, so it works
+before `waldur-cli login`, with no API URL or token configured.
 
 ### null means "leave unset"
 
