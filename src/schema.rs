@@ -113,6 +113,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "customer_name",
             "customer_native_name",
             "customer_uuid",
+            "default_external_network_id",
+            "default_external_network_source",
             "default_volume_type_name",
             "description",
             "error_message",
@@ -122,6 +124,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "external_network_ref_uuid",
             "internal_network_id",
             "is_limit_based",
+            "is_managed",
             "is_usage_based",
             "marketplace_category_name",
             "marketplace_category_uuid",
@@ -348,8 +351,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "project": "",
         "request_comment": null,
         "slug": null,
-        "start_date": null,
-        "type": null
+        "spending_limits": null,
+        "start_date": null
       },
       "type": "provision"
     },
@@ -398,6 +401,310 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "terminate"
       ],
       "type": "terminate"
+    },
+    {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/create_floating_ip/",
+      "description": "Create floating ip openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "create-floating-ip"
+      ],
+      "request_skeleton": {
+        "router": null
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/create_network/",
+      "description": "Create network openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "create-network"
+      ],
+      "request_skeleton": {
+        "description": null,
+        "name": ""
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/create_security_group/",
+      "description": "Create security group openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "create-security-group"
+      ],
+      "request_skeleton": {
+        "description": null,
+        "name": "",
+        "rules": [
+          {
+            "cidr": null,
+            "description": null,
+            "direction": null,
+            "ethertype": null,
+            "from_port": null,
+            "protocol": null,
+            "remote_group": null,
+            "to_port": null
+          }
+        ]
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/create_server_group/",
+      "description": "Create server group openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "create-server-group"
+      ],
+      "request_skeleton": {
+        "description": null,
+        "name": "",
+        "policy": null
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/set_ok/",
+      "description": "Set ok openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/unlink/",
+      "description": "Unlink openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "unlink"
+      ],
+      "type": "action"
     },
     {
       "api_endpoint": "/api/openstack-instances/",
@@ -492,6 +799,14 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "string"
             },
             {
+              "key": "security_group",
+              "type": "string"
+            },
+            {
+              "key": "security_group_uuid",
+              "type": "string"
+            },
+            {
               "key": "service_settings_name",
               "type": "string"
             },
@@ -561,6 +876,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "marketplace_plan_uuid",
             "marketplace_resource_state",
             "marketplace_resource_uuid",
+            "metadata",
             "min_disk",
             "min_ram",
             "modified",
@@ -775,6 +1091,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "flavor": "",
           "floating_ips": null,
           "image": "",
+          "metadata": null,
           "name": "",
           "ports": [
             {
@@ -798,8 +1115,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "project": "",
         "request_comment": null,
         "slug": null,
-        "start_date": null,
-        "type": null
+        "spending_limits": null,
+        "start_date": null
       },
       "type": "provision"
     },
@@ -848,6 +1165,299 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "terminate"
       ],
       "type": "terminate"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/hard_reboot/",
+      "description": "Hard reboot openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "hard-reboot"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/restart/",
+      "description": "Restart openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "restart"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/set_metadata/",
+      "description": "Set metadata openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "set-metadata"
+      ],
+      "request_skeleton": {
+        "metadata": {}
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/set_ok/",
+      "description": "Set ok openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/start/",
+      "description": "Start openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "start"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/stop/",
+      "description": "Stop openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "stop"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/unlink/",
+      "description": "Unlink openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "unlink"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-instances/{uuid}/unrescue/",
+      "description": "Unrescue openstack instances (vms)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "instance",
+        "unrescue"
+      ],
+      "type": "action"
     },
     {
       "api_endpoint": "/api/openstack-volumes/",
@@ -1229,8 +1839,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "project": "",
         "request_comment": null,
         "slug": null,
-        "start_date": null,
-        "type": null
+        "spending_limits": null,
+        "start_date": null
       },
       "type": "provision"
     },
@@ -1279,6 +1889,108 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "terminate"
       ],
       "type": "terminate"
+    },
+    {
+      "api_endpoint": "/api/openstack-volumes/{uuid}/detach/",
+      "description": "Detach openstack volumes",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "volume",
+        "detach"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-volumes/{uuid}/set_ok/",
+      "description": "Set ok openstack volumes",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "volume",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-volumes/{uuid}/unlink/",
+      "description": "Unlink openstack volumes",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "volume",
+        "unlink"
+      ],
+      "type": "action"
     },
     {
       "api_endpoint": "/api/openstack-networks/",
@@ -1441,6 +2153,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "state",
             "subnets",
             "tenant",
+            "tenant_is_managed",
             "tenant_name",
             "tenant_uuid",
             "type",
@@ -1602,6 +2315,195 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
       "type": "delete"
     },
     {
+      "api_endpoint": "/api/openstack-networks/{uuid}/create_subnet/",
+      "description": "Create subnet openstack networks",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "network",
+        "create-subnet"
+      ],
+      "request_skeleton": {
+        "allocation_pools": null,
+        "cidr": null,
+        "description": null,
+        "disable_gateway": null,
+        "dns_nameservers": null,
+        "gateway_ip": null,
+        "host_routes": null,
+        "ipv6_address_mode": null,
+        "ipv6_ra_mode": null,
+        "name": "",
+        "router": null,
+        "skip_router_connection": null
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-networks/{uuid}/set_mtu/",
+      "description": "Set mtu openstack networks",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "network",
+        "set-mtu"
+      ],
+      "request_skeleton": {
+        "mtu": 0
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-networks/{uuid}/set_ok/",
+      "description": "Set ok openstack networks",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "network",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-networks/{uuid}/unlink/",
+      "description": "Unlink openstack networks",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "network",
+        "unlink"
+      ],
+      "type": "action"
+    },
+    {
       "api_endpoint": "/api/openstack-subnets/",
       "description": "List openstack subnets",
       "http_method": "GET",
@@ -1748,6 +2650,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "gateway_ip",
             "host_routes",
             "ip_version",
+            "ipv6_address_mode",
+            "ipv6_ra_mode",
             "is_connected",
             "is_limit_based",
             "is_usage_based",
@@ -1769,13 +2673,18 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "project_name",
             "project_uuid",
             "resource_type",
+            "router",
+            "router_name",
+            "router_uuid",
             "service_name",
             "service_settings",
             "service_settings_error_message",
             "service_settings_state",
             "service_settings_uuid",
+            "skip_router_connection",
             "state",
             "tenant",
+            "tenant_is_managed",
             "tenant_name",
             "url",
             "uuid"
@@ -1903,7 +2812,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "dns_nameservers": null,
         "gateway_ip": null,
         "host_routes": null,
-        "name": ""
+        "ipv6_address_mode": null,
+        "ipv6_ra_mode": null,
+        "name": "",
+        "router": null,
+        "skip_router_connection": null
       },
       "type": "update"
     },
@@ -1939,6 +2852,142 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "delete"
       ],
       "type": "delete"
+    },
+    {
+      "api_endpoint": "/api/openstack-subnets/{uuid}/connect/",
+      "description": "Connect openstack subnets",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "subnet",
+        "connect"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-subnets/{uuid}/disconnect/",
+      "description": "Disconnect openstack subnets",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "subnet",
+        "disconnect"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-subnets/{uuid}/set_ok/",
+      "description": "Set ok openstack subnets",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "subnet",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-subnets/{uuid}/unlink/",
+      "description": "Unlink openstack subnets",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "subnet",
+        "unlink"
+      ],
+      "type": "action"
     },
     {
       "api_endpoint": "/api/openstack-security-groups/",
@@ -2059,6 +3108,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "description",
             "error_message",
             "error_traceback",
+            "instance_count",
             "is_limit_based",
             "is_usage_based",
             "marketplace_category_name",
@@ -2244,6 +3294,138 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
       "type": "delete"
     },
     {
+      "api_endpoint": "/api/openstack-security-groups/{uuid}/set_ok/",
+      "description": "Set ok openstack security groups",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "security-group",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-security-groups/{uuid}/set_rules/",
+      "description": "Set rules openstack security groups",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "security-group",
+        "set-rules"
+      ],
+      "request_skeleton": [
+        {
+          "cidr": null,
+          "description": null,
+          "direction": null,
+          "ethertype": null,
+          "from_port": null,
+          "protocol": null,
+          "remote_group": null,
+          "to_port": null
+        }
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-security-groups/{uuid}/unlink/",
+      "description": "Unlink openstack security groups",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "security-group",
+        "unlink"
+      ],
+      "type": "action"
+    },
+    {
       "api_endpoint": "/api/openstack-floating-ips/",
       "description": "List openstack floating ips",
       "http_method": "GET",
@@ -2325,6 +3507,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             },
             {
               "key": "project_uuid",
+              "type": "string"
+            },
+            {
+              "key": "query",
               "type": "string"
             },
             {
@@ -2506,6 +3692,1444 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "delete"
       ],
       "type": "delete"
+    },
+    {
+      "api_endpoint": "/api/openstack-floating-ips/{uuid}/attach_to_port/",
+      "description": "Attach to port openstack floating ips",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "floating-ip",
+        "attach-to-port"
+      ],
+      "request_skeleton": {
+        "port": ""
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-floating-ips/{uuid}/detach_from_port/",
+      "description": "Detach from port openstack floating ips",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "floating-ip",
+        "detach-from-port"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-floating-ips/{uuid}/set_ok/",
+      "description": "Set ok openstack floating ips",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "floating-ip",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-floating-ips/{uuid}/unlink/",
+      "description": "Unlink openstack floating ips",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "floating-ip",
+        "unlink"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/",
+      "description": "List openstack routers",
+      "http_method": "GET",
+      "output": {
+        "default_columns": [
+          "uuid",
+          "name",
+          "state",
+          "tenant_name"
+        ],
+        "type": "array"
+      },
+      "parameters": [
+        {
+          "description": "Server-side filter",
+          "name": "--filter",
+          "repeatable": true,
+          "type": "KEY=VALUE",
+          "valid_keys": [
+            {
+              "key": "name",
+              "type": "string"
+            },
+            {
+              "key": "name_exact",
+              "type": "string"
+            },
+            {
+              "key": "state",
+              "type": "string"
+            },
+            {
+              "key": "tenant",
+              "type": "string"
+            },
+            {
+              "key": "tenant_uuid",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "description": "Fetch only these fields from the API",
+          "name": "--fields",
+          "repeatable": true,
+          "type": "string",
+          "valid_values": [
+            "access_url",
+            "backend_id",
+            "created",
+            "customer",
+            "customer_abbreviation",
+            "customer_name",
+            "customer_native_name",
+            "customer_uuid",
+            "description",
+            "enable_snat",
+            "error_message",
+            "error_traceback",
+            "external_fixed_ips",
+            "external_network_id",
+            "external_network_name",
+            "external_network_uuid",
+            "fixed_ips",
+            "has_external_gateway",
+            "is_limit_based",
+            "is_usage_based",
+            "marketplace_category_name",
+            "marketplace_category_uuid",
+            "marketplace_offering_name",
+            "marketplace_offering_plugin_options",
+            "marketplace_offering_type",
+            "marketplace_offering_uuid",
+            "marketplace_plan_uuid",
+            "marketplace_resource_state",
+            "marketplace_resource_uuid",
+            "modified",
+            "name",
+            "offering_external_ips",
+            "ports",
+            "project",
+            "project_name",
+            "project_uuid",
+            "resource_type",
+            "routes",
+            "service_name",
+            "service_settings",
+            "service_settings_error_message",
+            "service_settings_state",
+            "service_settings_uuid",
+            "state",
+            "tenant",
+            "tenant_name",
+            "tenant_uuid",
+            "url",
+            "uuid"
+          ]
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
+          "description": "Maximum number of items to return",
+          "name": "--limit",
+          "type": "integer"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "list"
+      ],
+      "type": "list"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/",
+      "description": "Get openstack routers",
+      "http_method": "GET",
+      "parameters": [
+        {
+          "description": "uuid of the resource",
+          "name": "uuid",
+          "positional": true,
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "get"
+      ],
+      "type": "get"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/",
+      "description": "Create openstack routers",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "create"
+      ],
+      "request_skeleton": {
+        "name": "",
+        "tenant": ""
+      },
+      "type": "create"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/",
+      "description": "Delete openstack routers",
+      "http_method": "DELETE",
+      "parameters": [
+        {
+          "description": "uuid of the resource",
+          "name": "uuid",
+          "positional": true,
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "delete"
+      ],
+      "type": "delete"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/add_router_interface/",
+      "description": "Add router interface openstack routers",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "add-router-interface"
+      ],
+      "request_skeleton": {
+        "port": null,
+        "subnet": null
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/remove_external_gateway/",
+      "description": "Remove external gateway openstack routers",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "remove-external-gateway"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/remove_router_interface/",
+      "description": "Remove router interface openstack routers",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "remove-router-interface"
+      ],
+      "request_skeleton": {
+        "port": null,
+        "subnet": null
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/set_external_gateway/",
+      "description": "Set external gateway openstack routers",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "set-external-gateway"
+      ],
+      "request_skeleton": {
+        "enable_snat": null,
+        "external_fixed_ips": null,
+        "external_network_id": ""
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/set_ok/",
+      "description": "Set ok openstack routers",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-routers/{uuid}/set_routes/",
+      "description": "Set routes openstack routers",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "router",
+        "set-routes"
+      ],
+      "request_skeleton": {
+        "routes": [
+          {
+            "destination": "",
+            "nexthop": ""
+          }
+        ]
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/",
+      "description": "List openstack ports",
+      "http_method": "GET",
+      "output": {
+        "default_columns": [
+          "uuid",
+          "name",
+          "state",
+          "network_name"
+        ],
+        "type": "array"
+      },
+      "parameters": [
+        {
+          "description": "Server-side filter",
+          "name": "--filter",
+          "repeatable": true,
+          "type": "KEY=VALUE",
+          "valid_keys": [
+            {
+              "key": "admin_state_up",
+              "type": "boolean"
+            },
+            {
+              "key": "backend_id",
+              "type": "string"
+            },
+            {
+              "key": "device_id",
+              "type": "string"
+            },
+            {
+              "key": "device_owner",
+              "type": "string"
+            },
+            {
+              "key": "exclude_subnet_uuids",
+              "type": "string"
+            },
+            {
+              "key": "fixed_ips",
+              "type": "string"
+            },
+            {
+              "key": "has_device_owner",
+              "type": "boolean"
+            },
+            {
+              "key": "mac_address",
+              "type": "string"
+            },
+            {
+              "key": "name",
+              "type": "string"
+            },
+            {
+              "key": "name_exact",
+              "type": "string"
+            },
+            {
+              "key": "network_name",
+              "type": "string"
+            },
+            {
+              "key": "network_uuid",
+              "type": "string"
+            },
+            {
+              "key": "query",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "type": "string"
+            },
+            {
+              "key": "tenant",
+              "type": "string"
+            },
+            {
+              "key": "tenant_uuid",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "description": "Fetch only these fields from the API",
+          "name": "--fields",
+          "repeatable": true,
+          "type": "string",
+          "valid_values": [
+            "access_url",
+            "admin_state_up",
+            "allowed_address_pairs",
+            "backend_id",
+            "created",
+            "customer",
+            "customer_abbreviation",
+            "customer_name",
+            "customer_native_name",
+            "customer_uuid",
+            "description",
+            "device_id",
+            "device_owner",
+            "error_message",
+            "error_traceback",
+            "fixed_ips",
+            "floating_ip_addresses",
+            "floating_ips",
+            "is_limit_based",
+            "is_usage_based",
+            "mac_address",
+            "marketplace_category_name",
+            "marketplace_category_uuid",
+            "marketplace_offering_name",
+            "marketplace_offering_plugin_options",
+            "marketplace_offering_type",
+            "marketplace_offering_uuid",
+            "marketplace_plan_uuid",
+            "marketplace_resource_state",
+            "marketplace_resource_uuid",
+            "modified",
+            "name",
+            "network",
+            "network_name",
+            "network_uuid",
+            "port_security_enabled",
+            "project",
+            "project_name",
+            "project_uuid",
+            "resource_type",
+            "security_groups",
+            "service_name",
+            "service_settings",
+            "service_settings_error_message",
+            "service_settings_state",
+            "service_settings_uuid",
+            "state",
+            "status",
+            "target_tenant",
+            "tenant",
+            "tenant_name",
+            "tenant_uuid",
+            "url",
+            "uuid"
+          ]
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
+          "description": "Maximum number of items to return",
+          "name": "--limit",
+          "type": "integer"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "list"
+      ],
+      "type": "list"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/",
+      "description": "Get openstack ports",
+      "http_method": "GET",
+      "parameters": [
+        {
+          "description": "uuid of the resource",
+          "name": "uuid",
+          "positional": true,
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "get"
+      ],
+      "type": "get"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/",
+      "description": "Create openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "create"
+      ],
+      "request_skeleton": {
+        "description": null,
+        "fixed_ips": null,
+        "mac_address": null,
+        "name": "",
+        "network": null,
+        "port_security_enabled": null,
+        "security_groups": null,
+        "target_tenant": null
+      },
+      "type": "create"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/",
+      "description": "Update openstack ports",
+      "http_method": "PUT",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "update"
+      ],
+      "request_skeleton": {
+        "description": null,
+        "fixed_ips": null,
+        "mac_address": null,
+        "name": "",
+        "network": null,
+        "port_security_enabled": null,
+        "security_groups": null,
+        "target_tenant": null
+      },
+      "type": "update"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/",
+      "description": "Delete openstack ports",
+      "http_method": "DELETE",
+      "parameters": [
+        {
+          "description": "uuid of the resource",
+          "name": "uuid",
+          "positional": true,
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "delete"
+      ],
+      "type": "delete"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/disable_port/",
+      "description": "Disable port openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "disable-port"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/disable_port_security/",
+      "description": "Disable port security openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "disable-port-security"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/enable_port/",
+      "description": "Enable port openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "enable-port"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/enable_port_security/",
+      "description": "Enable port security openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "enable-port-security"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/set_allowed_address_pairs/",
+      "description": "Set allowed address pairs openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "set-allowed-address-pairs"
+      ],
+      "request_skeleton": {
+        "allowed_address_pairs": [
+          {
+            "ip_address": "",
+            "mac_address": null
+          }
+        ]
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/set_ok/",
+      "description": "Set ok openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "set-ok"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/unlink/",
+      "description": "Unlink openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "unlink"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/update_port_ip/",
+      "description": "Update port ip openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "update-port-ip"
+      ],
+      "request_skeleton": {
+        "ip_address": "",
+        "subnet": ""
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-ports/{uuid}/update_security_groups/",
+      "description": "Update security groups openstack ports",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "port",
+        "update-security-groups"
+      ],
+      "request_skeleton": {
+        "security_groups": [
+          ""
+        ]
+      },
+      "type": "action"
     },
     {
       "api_endpoint": "/api/openstack-flavors/",
@@ -2856,6 +5480,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "boolean"
             },
             {
+              "key": "current_user_has_role",
+              "type": "string"
+            },
+            {
               "key": "has_resources",
               "type": "string"
             },
@@ -2947,11 +5575,16 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "domain",
             "email",
             "grace_period_days",
+            "has_active_helpdesk",
+            "has_affiliate_links",
             "homepage",
             "house_nr",
             "household",
             "image",
+            "invoice_emails",
+            "is_private_person",
             "is_service_provider",
+            "is_service_provider_manager_only",
             "latitude",
             "longitude",
             "max_service_accounts",
@@ -2975,11 +5608,17 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "street",
             "url",
             "user_affiliations",
+            "user_assurance_levels",
             "user_email_patterns",
             "user_identity_sources",
+            "user_nationalities",
+            "user_organization_types",
             "users_count",
             "uuid",
-            "vat_code"
+            "vat_code",
+            "vat_code_verified",
+            "vat_percent",
+            "vat_rule"
           ]
         },
         {
@@ -3114,6 +5753,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "house_nr": null,
         "household": null,
         "image": null,
+        "invoice_emails": null,
+        "is_private_person": null,
         "latitude": null,
         "longitude": null,
         "max_service_accounts": null,
@@ -3131,8 +5772,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "state": null,
         "street": null,
         "user_affiliations": null,
+        "user_assurance_levels": null,
         "user_email_patterns": null,
         "user_identity_sources": null,
+        "user_nationalities": null,
+        "user_organization_types": null,
         "vat_code": null
       },
       "type": "create"
@@ -3212,6 +5856,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "house_nr": null,
         "household": null,
         "image": null,
+        "invoice_emails": null,
+        "is_private_person": null,
         "latitude": null,
         "longitude": null,
         "max_service_accounts": null,
@@ -3229,8 +5875,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "state": null,
         "street": null,
         "user_affiliations": null,
+        "user_assurance_levels": null,
         "user_email_patterns": null,
         "user_identity_sources": null,
+        "user_nationalities": null,
+        "user_organization_types": null,
         "vat_code": null
       },
       "type": "update"
@@ -3293,6 +5942,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "boolean"
             },
             {
+              "key": "active_during",
+              "type": "string"
+            },
+            {
               "key": "affiliation_name",
               "type": "string"
             },
@@ -3325,6 +5978,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "string"
             },
             {
+              "key": "current_user_has_role",
+              "type": "string"
+            },
+            {
               "key": "customer",
               "type": "string"
             },
@@ -3345,7 +6002,23 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "string"
             },
             {
+              "key": "end_date_after",
+              "type": "string"
+            },
+            {
+              "key": "end_date_before",
+              "type": "string"
+            },
+            {
+              "key": "ended",
+              "type": "boolean"
+            },
+            {
               "key": "has_affiliation",
+              "type": "boolean"
+            },
+            {
+              "key": "in_grace",
               "type": "boolean"
             },
             {
@@ -3389,6 +6062,22 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "string"
             },
             {
+              "key": "start_date_after",
+              "type": "string"
+            },
+            {
+              "key": "start_date_before",
+              "type": "string"
+            },
+            {
+              "key": "started",
+              "type": "boolean"
+            },
+            {
+              "key": "user_role",
+              "type": "string"
+            },
+            {
               "key": "user_uuid",
               "type": "string"
             },
@@ -3408,6 +6097,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "affiliation_code",
             "affiliation_name",
             "affiliation_uuid",
+            "awarded_proposal",
             "backend_id",
             "billing_price_estimate",
             "created",
@@ -3425,6 +6115,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "end_date_requested_by",
             "end_date_updated_at",
             "grace_period_days",
+            "has_metrics",
             "image",
             "is_in_grace_period",
             "is_industry",
@@ -3453,8 +6144,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "type_uuid",
             "url",
             "user_affiliations",
+            "user_assurance_levels",
             "user_email_patterns",
             "user_identity_sources",
+            "user_nationalities",
+            "user_organization_types",
             "uuid"
           ]
         },
@@ -3583,8 +6277,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "start_date": null,
         "type": null,
         "user_affiliations": null,
+        "user_assurance_levels": null,
         "user_email_patterns": null,
-        "user_identity_sources": null
+        "user_identity_sources": null,
+        "user_nationalities": null,
+        "user_organization_types": null
       },
       "type": "create"
     },
@@ -3656,8 +6353,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "start_date": null,
         "type": null,
         "user_affiliations": null,
+        "user_assurance_levels": null,
         "user_email_patterns": null,
-        "user_identity_sources": null
+        "user_identity_sources": null,
+        "user_nationalities": null,
+        "user_organization_types": null
       },
       "type": "update"
     },
@@ -3827,12 +6527,14 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "date_joined",
             "deactivation_reason",
             "description",
+            "details",
             "eduperson_assurance",
             "email",
             "first_name",
             "full_name",
             "gender",
             "has_active_session",
+            "has_passkey",
             "has_usable_password",
             "identity_provider_fields",
             "identity_provider_label",
@@ -3844,6 +6546,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "is_active",
             "is_admin_deactivated",
             "is_identity_manager",
+            "is_service_account",
             "is_staff",
             "is_support",
             "job_title",
@@ -3854,14 +6557,18 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "native_name",
             "notifications_enabled",
             "organization",
+            "organization_address",
             "organization_country",
             "organization_registry_code",
             "organization_type",
+            "organization_vat_code",
+            "passkey_count",
             "permissions",
             "personal_title",
             "phone_number",
             "place_of_birth",
             "preferred_language",
+            "primary_gid",
             "registration_method",
             "requested_email",
             "should_protect_user_details",
@@ -3869,6 +6576,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "token",
             "token_expires_at",
             "token_lifetime",
+            "uid_number",
             "url",
             "username",
             "uuid"
@@ -4008,9 +6716,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "native_name": null,
         "notifications_enabled": null,
         "organization": null,
+        "organization_address": null,
         "organization_country": null,
         "organization_registry_code": null,
         "organization_type": null,
+        "organization_vat_code": null,
         "personal_title": null,
         "phone_number": null,
         "place_of_birth": null,
@@ -4098,9 +6808,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "native_name": null,
         "notifications_enabled": null,
         "organization": null,
+        "organization_address": null,
         "organization_country": null,
         "organization_registry_code": null,
         "organization_type": null,
+        "organization_vat_code": null,
         "personal_title": null,
         "phone_number": null,
         "place_of_birth": null,
@@ -4164,15 +6876,35 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "KEY=VALUE",
           "valid_keys": [
             {
+              "key": "available_for_customer",
+              "type": "string"
+            },
+            {
+              "key": "content_type",
+              "type": "string"
+            },
+            {
               "key": "description",
               "type": "string"
+            },
+            {
+              "key": "include_concealed",
+              "type": "boolean"
             },
             {
               "key": "is_active",
               "type": "boolean"
             },
             {
+              "key": "is_system_role",
+              "type": "boolean"
+            },
+            {
               "key": "name",
+              "type": "string"
+            },
+            {
+              "key": "query",
               "type": "string"
             }
           ]
@@ -4184,25 +6916,37 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string",
           "valid_values": [
             "content_type",
+            "customer_name",
+            "customer_uuid",
             "description",
             "description_ar",
+            "description_bg",
             "description_cs",
             "description_da",
             "description_de",
+            "description_el",
             "description_en",
+            "description_en_gb",
             "description_es",
             "description_et",
             "description_fr",
+            "description_hr",
             "description_it",
+            "description_km",
             "description_lt",
             "description_lv",
+            "description_mk",
             "description_nb",
             "description_ru",
+            "description_sl",
+            "description_sq",
             "description_sv",
             "is_active",
             "is_system_role",
             "name",
             "permissions",
+            "template_name",
+            "template_uuid",
             "users_count",
             "uuid"
           ]
@@ -4318,18 +7062,26 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "content_type": "",
         "description": null,
         "description_ar": null,
+        "description_bg": null,
         "description_cs": null,
         "description_da": null,
         "description_de": null,
+        "description_el": null,
         "description_en": null,
+        "description_en_gb": null,
         "description_es": null,
         "description_et": null,
         "description_fr": null,
+        "description_hr": null,
         "description_it": null,
+        "description_km": null,
         "description_lt": null,
         "description_lv": null,
+        "description_mk": null,
         "description_nb": null,
         "description_ru": null,
+        "description_sl": null,
+        "description_sq": null,
         "description_sv": null,
         "is_active": null,
         "name": "",
@@ -4391,18 +7143,26 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "content_type": "",
         "description": null,
         "description_ar": null,
+        "description_bg": null,
         "description_cs": null,
         "description_da": null,
         "description_de": null,
+        "description_el": null,
         "description_en": null,
+        "description_en_gb": null,
         "description_es": null,
         "description_et": null,
         "description_fr": null,
+        "description_hr": null,
         "description_it": null,
+        "description_km": null,
         "description_lt": null,
         "description_lv": null,
+        "description_mk": null,
         "description_nb": null,
         "description_ru": null,
+        "description_sl": null,
+        "description_sq": null,
         "description_sv": null,
         "is_active": null,
         "name": "",
@@ -4464,6 +7224,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "KEY=VALUE",
           "valid_keys": [
             {
+              "key": "accessible",
+              "type": "boolean"
+            },
+            {
               "key": "accessible_via_calls",
               "type": "boolean"
             },
@@ -4489,6 +7253,14 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             },
             {
               "key": "category_uuid",
+              "type": "string"
+            },
+            {
+              "key": "collapse_child_offerings",
+              "type": "boolean"
+            },
+            {
+              "key": "consumer_customer_uuid",
               "type": "string"
             },
             {
@@ -4542,6 +7314,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             {
               "key": "offering_group_uuid",
               "type": "string"
+            },
+            {
+              "key": "open_for_proposals",
+              "type": "boolean"
             },
             {
               "key": "organization_group_uuid",
@@ -4628,16 +7404,24 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string",
           "valid_values": [
             "access_url",
+            "account_settings",
+            "agent_configuration",
+            "aggregated_offering_count",
             "attributes",
             "backend_id",
             "backend_metadata",
             "billable",
+            "billing_mode_components",
+            "billing_period_applies",
             "billing_type_classification",
+            "can_update_integration",
+            "can_update_options",
             "category",
             "category_title",
             "category_uuid",
             "citation_count",
             "compliance_checklist",
+            "compliance_checklist_details",
             "components",
             "config_drive_default",
             "country",
@@ -4646,6 +7430,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "customer_name",
             "customer_uuid",
             "datacite_doi",
+            "default_access_subnets",
             "description",
             "documentation_url",
             "effective_available_limits",
@@ -4653,8 +7438,6 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "files",
             "full_description",
             "getting_started",
-            "google_calendar_is_public",
-            "google_calendar_link",
             "has_compliance_requirements",
             "helpdesk_url",
             "image",
@@ -4666,6 +7449,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "offering_group",
             "offering_group_title",
             "offering_group_uuid",
+            "open_for_proposals",
             "options",
             "order_count",
             "organization_groups",
@@ -4683,11 +7467,15 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "project_name",
             "project_uuid",
             "promotion_campaigns",
+            "qos_profiles",
             "quotas",
             "resource_options",
             "scope",
             "scope_error_message",
             "scope_name",
+            "scope_resource",
+            "scope_resource_name",
+            "scope_resource_uuid",
             "scope_state",
             "scope_uuid",
             "screenshots",
@@ -4697,6 +7485,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "slug",
             "software_catalogs",
             "state",
+            "supplier_details",
             "tags",
             "thumbnail",
             "total_cost",
@@ -4705,6 +7494,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "type",
             "url",
             "user_has_consent",
+            "user_has_offering_user",
             "uuid",
             "vendor_details"
           ]
@@ -4835,6 +7625,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             },
             {
               "key": "is_attached",
+              "type": "boolean"
+            },
+            {
+              "key": "is_in_grace_period",
               "type": "boolean"
             },
             {
@@ -4973,6 +7767,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "repeatable": true,
           "type": "string",
           "valid_values": [
+            "api_key_counts",
             "attributes",
             "available_actions",
             "backend_id",
@@ -4984,10 +7779,12 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "created",
             "creation_order",
             "current_usages",
+            "customer_abbreviation",
             "customer_name",
             "customer_slug",
             "customer_uuid",
             "description",
+            "display_limits",
             "downscaled",
             "effective_id",
             "end_date",
@@ -4996,6 +7793,9 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "endpoints",
             "error_message",
             "error_traceback",
+            "grace_period_end_date",
+            "has_api_keys",
+            "is_in_grace_period",
             "is_limit_based",
             "is_usage_based",
             "last_sync",
@@ -5004,6 +7804,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "modified",
             "name",
             "offering",
+            "offering_account_settings",
             "offering_backend_id",
             "offering_billable",
             "offering_components",
@@ -5017,6 +7818,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "offering_thumbnail",
             "offering_type",
             "offering_uuid",
+            "option_secrets",
             "options",
             "order_in_progress",
             "parent_name",
@@ -5030,6 +7832,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "plan_name",
             "plan_unit",
             "plan_uuid",
+            "prepaid_total_component_types",
             "project",
             "project_description",
             "project_effective_end_date",
@@ -5038,6 +7841,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "project_is_in_grace_period",
             "project_name",
             "project_slug",
+            "project_start_date",
             "project_uuid",
             "provider_description",
             "provider_name",
@@ -5045,14 +7849,20 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "provider_uuid",
             "renewal_date",
             "report",
+            "resource_effective_end_date",
             "resource_type",
             "resource_uuid",
             "restrict_member_access",
             "scope",
             "service_settings_uuid",
             "slug",
+            "spending_limit_status",
+            "spending_limits",
             "state",
+            "terminated_at",
             "url",
+            "usage_limit_restriction",
+            "usage_limit_resumes_at",
             "user_requires_reconsent",
             "username",
             "uuid"
@@ -5186,8 +7996,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "project": "",
         "request_comment": null,
         "slug": null,
-        "start_date": null,
-        "type": null
+        "spending_limits": null,
+        "start_date": null
       },
       "type": "provision"
     },
@@ -5238,6 +8048,295 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
       "type": "terminate"
     },
     {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/estimate_limit_change/",
+      "description": "Estimate limit change marketplace resources (provision/terminate any offering)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "estimate-limit-change"
+      ],
+      "request_skeleton": {
+        "limits": {}
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/order_period_usage/",
+      "description": "Order period usage marketplace resources (provision/terminate any offering)",
+      "http_method": "GET",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "order-period-usage"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/reveal_option_secret/",
+      "description": "Reveal option secret marketplace resources (provision/terminate any offering)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "reveal-option-secret"
+      ],
+      "request_skeleton": {
+        "option_name": ""
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/set_option_secret/",
+      "description": "Set option secret marketplace resources (provision/terminate any offering)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "set-option-secret"
+      ],
+      "request_skeleton": {
+        "option_name": "",
+        "value": ""
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/set_spending_limits/",
+      "description": "Set spending limits marketplace resources (provision/terminate any offering)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "set-spending-limits"
+      ],
+      "request_skeleton": {
+        "spending_limits": {}
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/unlink/",
+      "description": "Unlink marketplace resources (provision/terminate any offering)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "unlink"
+      ],
+      "type": "action"
+    },
+    {
       "api_endpoint": "/api/marketplace-orders/{uuid}/",
       "description": "Get marketplace orders (check status of a submitted provision/terminate)",
       "http_method": "GET",
@@ -5269,6 +8368,460 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "get"
       ],
       "type": "get"
+    },
+    {
+      "api_endpoint": "/api/marketplace-orders/{uuid}/approve_by_consumer/",
+      "description": "Approve by consumer marketplace orders (check status of a submitted provision/terminate)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "order",
+        "approve-by-consumer"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-orders/{uuid}/cancel/",
+      "description": "Cancel marketplace orders (check status of a submitted provision/terminate)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "order",
+        "cancel"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-orders/{uuid}/delete_attachment/",
+      "description": "Delete attachment marketplace orders (check status of a submitted provision/terminate)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "order",
+        "delete-attachment"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-orders/{uuid}/retry/",
+      "description": "Retry marketplace orders (check status of a submitted provision/terminate)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "order",
+        "retry"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-orders/{uuid}/set_state_done/",
+      "description": "Set state done marketplace orders (check status of a submitted provision/terminate)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "order",
+        "set-state-done"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-orders/{uuid}/set_state_executing/",
+      "description": "Set state executing marketplace orders (check status of a submitted provision/terminate)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "order",
+        "set-state-executing"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-orders/{uuid}/unlink/",
+      "description": "Unlink marketplace orders (check status of a submitted provision/terminate)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "order",
+        "unlink"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resource-api-keys/",
+      "description": "List resource api keys (credentials issued for a marketplace resource)",
+      "http_method": "GET",
+      "output": {
+        "default_columns": [
+          "uuid",
+          "client_id",
+          "state",
+          "resource_name"
+        ],
+        "type": "array"
+      },
+      "parameters": [
+        {
+          "description": "Server-side filter",
+          "name": "--filter",
+          "repeatable": true,
+          "type": "KEY=VALUE",
+          "valid_keys": [
+            {
+              "key": "customer_uuid",
+              "type": "string"
+            },
+            {
+              "key": "has_pending_action",
+              "type": "boolean"
+            },
+            {
+              "key": "modified_before",
+              "type": "string"
+            },
+            {
+              "key": "offering_uuid",
+              "type": "string"
+            },
+            {
+              "key": "paused_by_limit",
+              "type": "boolean"
+            },
+            {
+              "key": "pending_action",
+              "type": "string"
+            },
+            {
+              "key": "project_uuid",
+              "type": "string"
+            },
+            {
+              "key": "provider_uuid",
+              "type": "string"
+            },
+            {
+              "key": "resource_uuid",
+              "type": "string"
+            },
+            {
+              "key": "state",
+              "type": "string"
+            },
+            {
+              "key": "user_uuid",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "description": "Fetch only these fields from the API",
+          "name": "--fields",
+          "repeatable": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
+          "description": "Maximum number of items to return",
+          "name": "--limit",
+          "type": "integer"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "api-key",
+        "list"
+      ],
+      "type": "list"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resource-api-keys/{uuid}/",
+      "description": "Get resource api keys (credentials issued for a marketplace resource)",
+      "http_method": "GET",
+      "parameters": [
+        {
+          "description": "uuid of the resource",
+          "name": "uuid",
+          "positional": true,
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "api-key",
+        "get"
+      ],
+      "type": "get"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resource-api-keys/{uuid}/reveal/",
+      "description": "Reveal resource api keys (credentials issued for a marketplace resource)",
+      "http_method": "POST",
+      "output": {
+        "default_columns": [
+          "uuid",
+          "client_id",
+          "api_key"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "api-key",
+        "reveal"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resource-api-keys/{uuid}/rotate/",
+      "description": "Rotate resource api keys (credentials issued for a marketplace resource)",
+      "http_method": "POST",
+      "output": {
+        "default_columns": [
+          "status"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "api-key",
+        "rotate"
+      ],
+      "type": "action"
     },
     {
       "api_endpoint": "/api/personal-access-tokens/",
@@ -5399,6 +8952,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "create"
       ],
       "request_skeleton": {
+        "allowed_networks": null,
         "allowed_scopes": null,
         "expires_at": "",
         "name": "",
@@ -5440,6 +8994,97 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "delete"
       ],
       "type": "delete"
+    },
+    {
+      "api_endpoint": "/api/personal-access-tokens/{uuid}/rotate/",
+      "description": "Rotate personal access tokens (named, scoped, time-limited api credentials)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "auth",
+        "personal-access-token",
+        "rotate"
+      ],
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/personal-access-tokens/{uuid}/set_network_acl/",
+      "description": "Set network acl personal access tokens (named, scoped, time-limited api credentials)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "auth",
+        "personal-access-token",
+        "set-network-acl"
+      ],
+      "request_skeleton": {
+        "allowed_networks": [
+          ""
+        ]
+      },
+      "type": "action"
     },
     {
       "api_endpoint": "/api/keys/",
@@ -5819,7 +9464,13 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "get",
             "update",
             "provision",
-            "terminate"
+            "terminate",
+            "create-floating-ip",
+            "create-network",
+            "create-security-group",
+            "create-server-group",
+            "set-ok",
+            "unlink"
           ]
         },
         {
@@ -5836,7 +9487,15 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "get",
             "update",
             "provision",
-            "terminate"
+            "terminate",
+            "hard-reboot",
+            "restart",
+            "set-metadata",
+            "set-ok",
+            "start",
+            "stop",
+            "unlink",
+            "unrescue"
           ]
         },
         {
@@ -5853,7 +9512,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "get",
             "update",
             "provision",
-            "terminate"
+            "terminate",
+            "detach",
+            "set-ok",
+            "unlink"
           ]
         },
         {
@@ -5869,7 +9531,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "list",
             "get",
             "update",
-            "delete"
+            "delete",
+            "create-subnet",
+            "set-mtu",
+            "set-ok",
+            "unlink"
           ]
         },
         {
@@ -5885,7 +9551,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "list",
             "get",
             "update",
-            "delete"
+            "delete",
+            "connect",
+            "disconnect",
+            "set-ok",
+            "unlink"
           ]
         },
         {
@@ -5901,7 +9571,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "list",
             "get",
             "update",
-            "delete"
+            "delete",
+            "set-ok",
+            "set-rules",
+            "unlink"
           ]
         },
         {
@@ -5916,7 +9589,59 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "verbs": [
             "list",
             "get",
-            "delete"
+            "delete",
+            "attach-to-port",
+            "detach-from-port",
+            "set-ok",
+            "unlink"
+          ]
+        },
+        {
+          "default_columns": [
+            "uuid",
+            "name",
+            "state",
+            "tenant_name"
+          ],
+          "description": "OpenStack routers",
+          "name": "router",
+          "verbs": [
+            "list",
+            "get",
+            "create",
+            "delete",
+            "add-router-interface",
+            "remove-external-gateway",
+            "remove-router-interface",
+            "set-external-gateway",
+            "set-ok",
+            "set-routes"
+          ]
+        },
+        {
+          "default_columns": [
+            "uuid",
+            "name",
+            "state",
+            "network_name"
+          ],
+          "description": "OpenStack ports",
+          "name": "port",
+          "verbs": [
+            "list",
+            "get",
+            "create",
+            "update",
+            "delete",
+            "disable-port",
+            "disable-port-security",
+            "enable-port",
+            "enable-port-security",
+            "set-allowed-address-pairs",
+            "set-ok",
+            "unlink",
+            "update-port-ip",
+            "update-security-groups"
           ]
         },
         {
@@ -6054,7 +9779,13 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "list",
             "get",
             "provision",
-            "terminate"
+            "terminate",
+            "estimate-limit-change",
+            "order-period-usage",
+            "reveal-option-secret",
+            "set-option-secret",
+            "set-spending-limits",
+            "unlink"
           ]
         },
         {
@@ -6067,7 +9798,30 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "description": "Marketplace orders (check status of a submitted provision/terminate)",
           "name": "order",
           "verbs": [
-            "get"
+            "get",
+            "approve-by-consumer",
+            "cancel",
+            "delete-attachment",
+            "retry",
+            "set-state-done",
+            "set-state-executing",
+            "unlink"
+          ]
+        },
+        {
+          "default_columns": [
+            "uuid",
+            "client_id",
+            "state",
+            "resource_name"
+          ],
+          "description": "Resource API keys (credentials issued for a marketplace resource)",
+          "name": "api-key",
+          "verbs": [
+            "list",
+            "get",
+            "reveal",
+            "rotate"
           ]
         }
       ]
@@ -6090,7 +9844,9 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "list",
             "get",
             "create",
-            "delete"
+            "delete",
+            "rotate",
+            "set-network-acl"
           ]
         },
         {

@@ -1,5 +1,13 @@
 # `waldur-cli marketplace`
 
+## api-key
+
+- [list](./api-key-list.md)
+- [get](./api-key-get.md)
+- [wait](./api-key-wait.md)
+- [reveal](./api-key-reveal.md)
+- [rotate](./api-key-rotate.md)
+
 ## offering
 
 - [list](./offering-list.md)
@@ -24,5 +32,10 @@
 - [provision](./resource-provision.md)
 - [terminate](./resource-terminate.md)
 - [wait](./resource-wait.md)
+- [estimate-limit-change](./resource-estimate-limit-change.md)
+- [order-period-usage](./resource-order-period-usage.md)
+- [reveal-option-secret](./resource-reveal-option-secret.md)
+- [set-option-secret](./resource-set-option-secret.md)
+- [set-spending-limits](./resource-set-spending-limits.md)
 - [unlink](./resource-unlink.md)
 

@@ -28,7 +28,7 @@ waldur-cli openstack instance provision --generate-skeleton
 Then fill it in and submit:
 
 ```bash
-waldur-cli openstack instance provision --request '{"accepting_terms_of_service":true,"attributes":{"availability_zone":null,"config_drive":null,"connect_directly_to_external_network":null,"data_volume_size":null,"data_volume_type":null,"data_volumes":null,"description":null,"flavor":"","floating_ips":null,"image":"","name":"","ports":[{"fixed_ips":null,"port":null,"port_security_enabled":null,"subnet":null}],"security_groups":null,"server_group":null,"ssh_public_key":null,"system_volume_size":0,"system_volume_type":null,"user_data":null},"callback_url":null,"limits":null,"offering":"","plan":null,"project":"","request_comment":null,"slug":null,"start_date":null,"type":null}'
+waldur-cli openstack instance provision --request '{"accepting_terms_of_service":true,"attributes":{"availability_zone":null,"config_drive":null,"connect_directly_to_external_network":null,"data_volume_size":null,"data_volume_type":null,"data_volumes":null,"description":null,"flavor":"","floating_ips":null,"image":"","metadata":null,"name":"","ports":[{"fixed_ips":null,"port":null,"port_security_enabled":null,"subnet":null}],"security_groups":null,"server_group":null,"ssh_public_key":null,"system_volume_size":0,"system_volume_type":null,"user_data":null},"callback_url":null,"limits":null,"offering":"","plan":null,"project":"","request_comment":null,"slug":null,"spending_limits":null,"start_date":null}'
 ```
 
 Fire-and-forget, checking on it later from the printed order UUID:

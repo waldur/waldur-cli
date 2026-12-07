@@ -26,7 +26,7 @@ waldur-cli team project update --generate-skeleton
 Then fill it in and submit (only the fields you're changing need a value -- `null` fields in the template are omitted, not sent literally):
 
 ```bash
-waldur-cli team project update <uuid> --request '{"affiliation_uuid":null,"backend_id":null,"customer":"","description":null,"end_date":null,"grace_period_days":null,"image":null,"is_industry":null,"kind":null,"name":"","oecd_fos_2007_code":null,"science_sub_domain":null,"slug":null,"staff_notes":null,"start_date":null,"type":null,"user_affiliations":null,"user_email_patterns":null,"user_identity_sources":null}'
+waldur-cli team project update <uuid> --request '{"affiliation_uuid":null,"backend_id":null,"customer":"","description":null,"end_date":null,"grace_period_days":null,"image":null,"is_industry":null,"kind":null,"name":"","oecd_fos_2007_code":null,"science_sub_domain":null,"slug":null,"staff_notes":null,"start_date":null,"type":null,"user_affiliations":null,"user_assurance_levels":null,"user_email_patterns":null,"user_identity_sources":null,"user_nationalities":null,"user_organization_types":null}'
 ```
 
 ## Global options

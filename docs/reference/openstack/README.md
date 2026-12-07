@@ -10,6 +10,7 @@
 - [list](./floating-ip-list.md)
 - [get](./floating-ip-get.md)
 - [delete](./floating-ip-delete.md)
+- [wait](./floating-ip-wait.md)
 - [attach-to-port](./floating-ip-attach-to-port.md)
 - [detach-from-port](./floating-ip-detach-from-port.md)
 - [set-ok](./floating-ip-set-ok.md)
@@ -28,7 +29,9 @@
 - [provision](./instance-provision.md)
 - [terminate](./instance-terminate.md)
 - [wait](./instance-wait.md)
+- [hard-reboot](./instance-hard-reboot.md)
 - [restart](./instance-restart.md)
+- [set-metadata](./instance-set-metadata.md)
 - [set-ok](./instance-set-ok.md)
 - [start](./instance-start.md)
 - [stop](./instance-stop.md)
@@ -41,6 +44,43 @@
 - [get](./network-get.md)
 - [update](./network-update.md)
 - [delete](./network-delete.md)
+- [wait](./network-wait.md)
+- [create-subnet](./network-create-subnet.md)
+- [set-mtu](./network-set-mtu.md)
+- [set-ok](./network-set-ok.md)
+- [unlink](./network-unlink.md)
+
+## port
+
+- [list](./port-list.md)
+- [get](./port-get.md)
+- [create](./port-create.md)
+- [update](./port-update.md)
+- [delete](./port-delete.md)
+- [wait](./port-wait.md)
+- [disable-port](./port-disable-port.md)
+- [disable-port-security](./port-disable-port-security.md)
+- [enable-port](./port-enable-port.md)
+- [enable-port-security](./port-enable-port-security.md)
+- [set-allowed-address-pairs](./port-set-allowed-address-pairs.md)
+- [set-ok](./port-set-ok.md)
+- [unlink](./port-unlink.md)
+- [update-port-ip](./port-update-port-ip.md)
+- [update-security-groups](./port-update-security-groups.md)
+
+## router
+
+- [list](./router-list.md)
+- [get](./router-get.md)
+- [create](./router-create.md)
+- [delete](./router-delete.md)
+- [wait](./router-wait.md)
+- [add-router-interface](./router-add-router-interface.md)
+- [remove-external-gateway](./router-remove-external-gateway.md)
+- [remove-router-interface](./router-remove-router-interface.md)
+- [set-external-gateway](./router-set-external-gateway.md)
+- [set-ok](./router-set-ok.md)
+- [set-routes](./router-set-routes.md)
 
 ## security-group
 
@@ -48,6 +88,10 @@
 - [get](./security-group-get.md)
 - [update](./security-group-update.md)
 - [delete](./security-group-delete.md)
+- [wait](./security-group-wait.md)
+- [set-ok](./security-group-set-ok.md)
+- [set-rules](./security-group-set-rules.md)
+- [unlink](./security-group-unlink.md)
 
 ## subnet
 
@@ -55,6 +99,11 @@
 - [get](./subnet-get.md)
 - [update](./subnet-update.md)
 - [delete](./subnet-delete.md)
+- [wait](./subnet-wait.md)
+- [connect](./subnet-connect.md)
+- [disconnect](./subnet-disconnect.md)
+- [set-ok](./subnet-set-ok.md)
+- [unlink](./subnet-unlink.md)
 
 ## tenant
 
@@ -64,6 +113,12 @@
 - [provision](./tenant-provision.md)
 - [terminate](./tenant-terminate.md)
 - [wait](./tenant-wait.md)
+- [create-floating-ip](./tenant-create-floating-ip.md)
+- [create-network](./tenant-create-network.md)
+- [create-security-group](./tenant-create-security-group.md)
+- [create-server-group](./tenant-create-server-group.md)
+- [set-ok](./tenant-set-ok.md)
+- [unlink](./tenant-unlink.md)
 
 ## volume
 

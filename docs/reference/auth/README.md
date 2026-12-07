@@ -7,6 +7,7 @@
 - [create](./personal-access-token-create.md)
 - [delete](./personal-access-token-delete.md)
 - [rotate](./personal-access-token-rotate.md)
+- [set-network-acl](./personal-access-token-set-network-acl.md)
 
 ## ssh-key
 

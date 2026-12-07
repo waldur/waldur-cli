@@ -25,7 +25,7 @@ waldur-cli team role create --generate-skeleton
 Then fill it in and submit:
 
 ```bash
-waldur-cli team role create --request '{"content_type":"","description":null,"description_ar":null,"description_cs":null,"description_da":null,"description_de":null,"description_en":null,"description_es":null,"description_et":null,"description_fr":null,"description_it":null,"description_lt":null,"description_lv":null,"description_nb":null,"description_ru":null,"description_sv":null,"is_active":null,"name":"","permissions":{}}'
+waldur-cli team role create --request '{"content_type":"","description":null,"description_ar":null,"description_bg":null,"description_cs":null,"description_da":null,"description_de":null,"description_el":null,"description_en":null,"description_en_gb":null,"description_es":null,"description_et":null,"description_fr":null,"description_hr":null,"description_it":null,"description_km":null,"description_lt":null,"description_lv":null,"description_mk":null,"description_nb":null,"description_ru":null,"description_sl":null,"description_sq":null,"description_sv":null,"is_active":null,"name":"","permissions":{}}'
 ```
 
 ## Global options
