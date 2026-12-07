@@ -164,7 +164,7 @@ pre-release, which the installers and `waldur-cli update` skip.
   every target in `dist-workspace.toml` and publishes them as a GitHub Release. GitLab has no
   release pipeline of its own.
 
-The mirror usually syncs within a minute. Check that the tag and the release appeared at
+The mirror can take several minutes (about five for v0.9.0). Check that the tag and the release appeared at
 <https://github.com/waldur/waldur-cli/releases>. If the mirror is stuck, push the tag to
 GitHub directly (`git push git@github.com:waldur/waldur-cli.git vX.Y.Z`).
 

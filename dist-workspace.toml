@@ -19,3 +19,9 @@ install-path = "CARGO_HOME"
 hosting = "github"
 # Whether to install an updater program
 install-updater = false
+
+# GitHub retired the macos-14 runner image that dist 0.32.0 picks for Apple
+# Silicon by default ("The configuration 'macos-14-arm64-us-default' is not
+# supported"), which cancelled the v0.9.0 build.
+[dist.github-custom-runners]
+aarch64-apple-darwin = "macos-15"
