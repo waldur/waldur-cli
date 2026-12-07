@@ -7812,6 +7812,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "offering_image",
             "offering_name",
             "offering_plugin_options",
+            "offering_release_settings",
             "offering_shared",
             "offering_slug",
             "offering_state",
@@ -8137,6 +8138,40 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
       "type": "action"
     },
     {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/release_targets/",
+      "description": "Release targets marketplace resources (provision/terminate any offering)",
+      "http_method": "GET",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "release-targets"
+      ],
+      "type": "action"
+    },
+    {
       "api_endpoint": "/api/marketplace-resources/{uuid}/reveal_option_secret/",
       "description": "Reveal option secret marketplace resources (provision/terminate any offering)",
       "http_method": "POST",
@@ -8299,6 +8334,62 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
       ],
       "request_skeleton": {
         "spending_limits": {}
+      },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/marketplace-resources/{uuid}/switch_release/",
+      "description": "Switch release marketplace resources (provision/terminate any offering)",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "marketplace",
+        "resource",
+        "switch-release"
+      ],
+      "request_skeleton": {
+        "release_version": "",
+        "request_comment": null
       },
       "type": "action"
     },
@@ -9782,9 +9873,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "terminate",
             "estimate-limit-change",
             "order-period-usage",
+            "release-targets",
             "reveal-option-secret",
             "set-option-secret",
             "set-spending-limits",
+            "switch-release",
             "unlink"
           ]
         },

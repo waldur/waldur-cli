@@ -34,8 +34,10 @@
 - [wait](./resource-wait.md)
 - [estimate-limit-change](./resource-estimate-limit-change.md)
 - [order-period-usage](./resource-order-period-usage.md)
+- [release-targets](./resource-release-targets.md)
 - [reveal-option-secret](./resource-reveal-option-secret.md)
 - [set-option-secret](./resource-set-option-secret.md)
 - [set-spending-limits](./resource-set-spending-limits.md)
+- [switch-release](./resource-switch-release.md)
 - [unlink](./resource-unlink.md)
 

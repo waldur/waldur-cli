@@ -59,6 +59,8 @@ const SET_OPTION_SECRET_SKELETON: &str = "{\n  \"option_name\": \"\",\n  \"value
 const SET_OPTION_SECRET_REQUEST_SCHEMA: &str = "{\"properties\":{\"option_name\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"option_name\",\"value\"],\"type\":\"object\"}";
 const SET_SPENDING_LIMITS_SKELETON: &str = "{\n  \"spending_limits\": {}\n}";
 const SET_SPENDING_LIMITS_REQUEST_SCHEMA: &str = "{\"properties\":{\"spending_limits\":{\"type\":\"object\"}},\"required\":[\"spending_limits\"],\"type\":\"object\"}";
+const SWITCH_RELEASE_SKELETON: &str = "{\n  \"release_version\": \"\",\n  \"request_comment\": null\n}";
+const SWITCH_RELEASE_REQUEST_SCHEMA: &str = "{\"properties\":{\"release_version\":{\"type\":\"string\"},\"request_comment\":{\"type\":\"string\"}},\"required\":[\"release_version\"],\"type\":\"object\"}";
 ///Marketplace resources (provision/terminate any offering)
 #[derive(clap::Subcommand, Debug)]
 pub enum ResourceCommand {
@@ -76,12 +78,16 @@ pub enum ResourceCommand {
     EstimateLimitChange(ResourceEstimateLimitChangeArgs),
     ///Order period usage marketplace resources (provision/terminate any offering)
     OrderPeriodUsage(ResourceOrderPeriodUsageArgs),
+    ///Release targets marketplace resources (provision/terminate any offering)
+    ReleaseTargets(ResourceReleaseTargetsArgs),
     ///Reveal option secret marketplace resources (provision/terminate any offering)
     RevealOptionSecret(ResourceRevealOptionSecretArgs),
     ///Set option secret marketplace resources (provision/terminate any offering)
     SetOptionSecret(ResourceSetOptionSecretArgs),
     ///Set spending limits marketplace resources (provision/terminate any offering)
     SetSpendingLimits(ResourceSetSpendingLimitsArgs),
+    ///Switch release marketplace resources (provision/terminate any offering)
+    SwitchRelease(ResourceSwitchReleaseArgs),
     ///Unlink marketplace resources (provision/terminate any offering)
     Unlink(ResourceUnlinkArgs),
 }
@@ -153,6 +159,7 @@ pub struct ResourceListArgs {
             "offering_image",
             "offering_name",
             "offering_plugin_options",
+            "offering_release_settings",
             "offering_shared",
             "offering_slug",
             "offering_state",
@@ -362,6 +369,14 @@ pub struct ResourceOrderPeriodUsageArgs {
     pub uuid: Vec<String>,
 }
 #[derive(clap::Args, Debug)]
+pub struct ResourceReleaseTargetsArgs {
+    /// UUID(s) to operate on. Omit to read them from stdin instead,
+    /// one per line -- either a bare UUID or a JSON object with a
+    /// `uuid` field, so piping `list --format ndjson` straight in
+    /// works without an intermediate `jq -r .uuid`.
+    pub uuid: Vec<String>,
+}
+#[derive(clap::Args, Debug)]
 #[command(
     group(
         clap::ArgGroup::new(
@@ -449,6 +464,35 @@ pub struct ResourceSetSpendingLimitsArgs {
     pub generate_skeleton: Option<crate::request::SkeletonFormat>,
 }
 #[derive(clap::Args, Debug)]
+#[command(
+    group(
+        clap::ArgGroup::new(
+            "resource_switch_release_body"
+        ).required(true).args(["request", "request_file", "generate_skeleton"])
+    )
+)]
+pub struct ResourceSwitchReleaseArgs {
+    pub uuid: Option<String>,
+    /// Request body as inline JSON. Use --generate-skeleton for
+    /// a template, or --request-file to read it from a file.
+    #[arg(long)]
+    pub request: Option<String>,
+    /// Read the request body from a JSON or YAML file (e.g. a
+    /// filled-in --generate-skeleton template).
+    #[arg(long, value_name = "PATH")]
+    pub request_file: Option<std::path::PathBuf>,
+    /// Print a fillable request-body template and exit, instead
+    /// of sending a request (json or yaml; default json).
+    #[arg(
+        long,
+        value_enum,
+        num_args = 0..= 1,
+        default_missing_value = "json",
+        value_name = "FORMAT"
+    )]
+    pub generate_skeleton: Option<crate::request::SkeletonFormat>,
+}
+#[derive(clap::Args, Debug)]
 pub struct ResourceUnlinkArgs {
     /// UUID(s) to operate on. Omit to read them from stdin instead,
     /// one per line -- either a bare UUID or a JSON object with a
@@ -469,6 +513,7 @@ impl ResourceCommand {
             ResourceCommand::RevealOptionSecret(args) => args.generate_skeleton.is_none(),
             ResourceCommand::SetOptionSecret(args) => args.generate_skeleton.is_none(),
             ResourceCommand::SetSpendingLimits(args) => args.generate_skeleton.is_none(),
+            ResourceCommand::SwitchRelease(args) => args.generate_skeleton.is_none(),
             _ => true,
         }
     }
@@ -679,6 +724,39 @@ pub async fn run(
                 );
             }
         }
+        ResourceCommand::ReleaseTargets(args) => {
+            let uuids = crate::batch::resolve_uuids(args.uuid)?;
+            let mut failed = Vec::new();
+            for uuid in uuids {
+                let path = format!(
+                    "{}{}{}", "/api/marketplace-resources/", uuid, "/release_targets/"
+                );
+                if dry_run {
+                    crate::output::print_dry_run("GET", &path, None, format)?;
+                    continue;
+                }
+                match crate::http::call_one(
+                        base_url,
+                        token,
+                        reqwest::Method::GET,
+                        &path,
+                        None,
+                    )
+                    .await
+                {
+                    Ok(result) => crate::output::print_result(&result, COLUMNS, format)?,
+                    Err(err) => {
+                        crate::batch::report_error(&uuid, &err);
+                        failed.push(uuid);
+                    }
+                }
+            }
+            if !failed.is_empty() {
+                anyhow::bail!(
+                    "{} of the batch failed: {}", failed.len(), failed.join(", ")
+                );
+            }
+        }
         ResourceCommand::RevealOptionSecret(args) => {
             if let Some(fmt) = args.generate_skeleton {
                 crate::request::print_skeleton(REVEAL_OPTION_SECRET_SKELETON, fmt)?;
@@ -764,6 +842,36 @@ pub async fn run(
                 .context("this command requires a <uuid> argument")?;
             let path = format!(
                 "{}{}{}", "/api/marketplace-resources/", uuid, "/set_spending_limits/"
+            );
+            if dry_run {
+                return crate::output::print_dry_run("POST", &path, Some(&body), format);
+            }
+            let result = crate::http::call_one(
+                    base_url,
+                    token,
+                    reqwest::Method::POST,
+                    &path,
+                    Some(&body),
+                )
+                .await?;
+            crate::output::print_result(&result, COLUMNS, format)?;
+        }
+        ResourceCommand::SwitchRelease(args) => {
+            if let Some(fmt) = args.generate_skeleton {
+                crate::request::print_skeleton(SWITCH_RELEASE_SKELETON, fmt)?;
+                return Ok(());
+            }
+            let body = crate::request::load_body(
+                args.request.as_deref(),
+                args.request_file.as_deref(),
+            )?;
+            crate::request::validate_request_body(SWITCH_RELEASE_REQUEST_SCHEMA, &body)?;
+            let uuid = args
+                .uuid
+                .as_deref()
+                .context("this command requires a <uuid> argument")?;
+            let path = format!(
+                "{}{}{}", "/api/marketplace-resources/", uuid, "/switch_release/"
             );
             if dry_run {
                 return crate::output::print_dry_run("POST", &path, Some(&body), format);
