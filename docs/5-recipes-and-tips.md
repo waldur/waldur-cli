@@ -227,7 +227,7 @@ OpenStack refused it. That's why step 4 waits for either: a condition like
 floating IP itself, not the instance's `external_ips`: on a NAT-mapped deployment that shows
 the internal floating address, not the public one.
 
-The one-step move is the safe default: traffic switches over with no gap, and an attach that
+The one-step move is the safe default: traffic switches over with no measurable gap, and an attach that
 OpenStack refuses leaves the IP where it was. Detaching first (`detach-from-port "$FIP"`,
 then the same `wait`) only helps if you want to stop in between, for example to check the
 old instance no longer answers on that address; the address is unreachable until the attach.
@@ -237,7 +237,9 @@ old instance no longer answers on that address; the address is unreachable until
 To replace it, detach it first (it stays allocated in the tenant), then do steps 4 and 5:
 
 ```bash
-OLD=<uuid from step 3's floating_ip_addresses>
+OLD_IP=<address from step 3's floating_ip_addresses>
+OLD=$(waldur-cli openstack floating-ip list --filter query=$OLD_IP --format json \
+  --jmespath "[?address=='$OLD_IP' || external_address=='$OLD_IP'] | [0].uuid" | jq -r .)
 waldur-cli openstack floating-ip detach-from-port "$OLD"
 waldur-cli openstack floating-ip wait "$OLD" --jmespath "state=='OK' || state=='ERRED'"
 ```
