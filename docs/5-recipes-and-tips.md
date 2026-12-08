@@ -167,22 +167,42 @@ Where the provider maps public IPs 1:1 onto an internal floating network, a floa
 `address` is the internal floating address (`198.51.100.x` below) and the public IP is its
 `external_address`; on a plain deployment `address` is the public IP. `--filter query=`
 matches either one (and the name), so look the IP up with that rather than
-`--filter address=`, which finds nothing by public IP on a NAT-mapped deployment. Look before
-you change anything:
+`--filter address=`, which finds nothing by public IP on a NAT-mapped deployment.
+
+!!! note
+    The `query=` match on the public address, and the port's `floating_ip_addresses` field
+    used in step 3, need Waldur 8.1.5 or later. On an older version, look the IP up with
+    `--filter address="$IP"` on a plain deployment, and check what's on the port through the
+    floating IP list instead:
+    `waldur-cli openstack floating-ip list --format json --jmespath "[?port=='$PORT'].address"`.
+
+Every lookup below goes through a small `only` function, so a typo, a missing IP or an
+ambiguous match stops the recipe with a message instead of carrying an empty or wrong UUID
+into the next command. Look before you change anything:
 
 ```bash
-IP=203.0.113.10
+# Prints the single element of a JSON array; fails loudly on zero or several.
+only() {  # usage: only <what> <json array>
+  [ "$(jq length <<<"$2")" = 1 ] || { echo "expected one $1, found: $2" >&2; return 1; }
+  jq -er '.[0]' <<<"$2"
+}
+
+IP="203.0.113.10"  # replace with the floating IP's public address
 
 # 1. the floating IP, by its public address. query= is a substring match (it would also
-#    find 203.0.113.100), so the --jmespath keeps the exact one
-FIP=$(waldur-cli openstack floating-ip list --filter query=$IP --format json \
-  --jmespath "[?address=='$IP' || external_address=='$IP'] | [0].uuid" | jq -r .)
-SRC_PORT=$(waldur-cli openstack floating-ip get "$FIP" --format json | jq -r .port)  # for a rollback
+#    find 203.0.113.100), so the --jmespath keeps the exact matches. SRC_PORT is kept for
+#    a rollback, and is empty if the floating IP isn't attached to any port yet
+FIP=$(only "floating IP for $IP" "$(waldur-cli openstack floating-ip list \
+  --filter query="$IP" --format json \
+  --jmespath "[?address=='$IP' || external_address=='$IP'].uuid")") &&
+  SRC_PORT=$(waldur-cli openstack floating-ip get "$FIP" --format json | jq -er '.port // ""') &&
+  echo "floating IP $FIP, currently on port: ${SRC_PORT:-none}"
 
 # 2. the target instance's ports and their fixed IPs -- pick the port to use
-waldur-cli openstack instance get <target-instance-uuid> --format json \
+TARGET="<target-instance-uuid>"  # replace with the target instance's UUID
+waldur-cli openstack instance get "$TARGET" --format json \
   | jq '.ports[] | {url, subnet_name, fixed_ips: [.fixed_ips[].ip_address]}'
-PORT=<url of that port>
+PORT="https://waldur.example.com/api/openstack-ports/<uuid>/"  # replace with that port's url
 
 # 3. what's on that port already
 waldur-cli openstack port get "$(basename "$PORT")" --format json \
@@ -237,17 +257,20 @@ old instance no longer answers on that address; the address is unreachable until
 To replace it, detach it first (it stays allocated in the tenant), then do steps 4 and 5:
 
 ```bash
-OLD_IP=<address from step 3's floating_ip_addresses>
-OLD=$(waldur-cli openstack floating-ip list --filter query=$OLD_IP --format json \
-  --jmespath "[?address=='$OLD_IP' || external_address=='$OLD_IP'] | [0].uuid" | jq -r .)
-waldur-cli openstack floating-ip detach-from-port "$OLD"
-waldur-cli openstack floating-ip wait "$OLD" --jmespath "state=='OK' || state=='ERRED'"
+OLD_IP="198.51.100.31"  # replace with the address from step 3's floating_ip_addresses
+OLD=$(only "floating IP for $OLD_IP" "$(waldur-cli openstack floating-ip list \
+  --filter query="$OLD_IP" --format json \
+  --jmespath "[?address=='$OLD_IP' || external_address=='$OLD_IP'].uuid")") &&
+  waldur-cli openstack floating-ip detach-from-port "$OLD" &&
+  waldur-cli openstack floating-ip wait "$OLD" --jmespath "state=='OK' || state=='ERRED'"
 ```
 
 To roll back, go in reverse: move `$FIP` back to `$SRC_PORT` first, then attach `$OLD` to
 `$PORT` again -- the other way round, `$OLD` is refused because `$FIP` still holds the fixed
-IP. If `attach-to-port --generate-skeleton` lists `replace_existing`, setting it to `true` in
-step 4 replaces the existing floating IP in the same request instead.
+IP. If `$SRC_PORT` is empty, the floating IP started out unattached, so rolling it back is a
+`detach-from-port "$FIP"` instead. If `attach-to-port --generate-skeleton` lists
+`replace_existing`, setting it to `true` in step 4 replaces the existing floating IP in the
+same request instead.
 
 #### If it fails
 
@@ -256,7 +279,8 @@ then goes to `ERRED` with an `error_message` like "Cannot associate floating IP 
 using fixed IP …, as that fixed IP already has a floating IP on external network …". It stays
 on its original port, so nothing is down, but an `ERRED` floating IP refuses further attach
 and detach requests. Re-read the tenant's floating IPs from OpenStack to bring it back to
-`OK`:
+`OK`. The pull briefly puts the tenant into an updating state, so other actions on the tenant
+are refused for a moment until it finishes:
 
 ```bash
 TENANT=$(waldur-cli openstack floating-ip get "$FIP" --format json | jq -r .tenant_uuid)
