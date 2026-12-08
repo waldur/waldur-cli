@@ -174,34 +174,56 @@ pub fn resolve_profile(profile_flag: Option<String>) -> (String, ProfileSource) 
 }
 
 /// `url` with any `user:password@` credentials, query string and fragment
-/// removed, for printing. A URL that doesn't parse to one with a host (no
-/// scheme, a bad port, ...) gets the same treatment by plain string surgery,
-/// so a malformed value never leaks a secret either.
+/// removed, for printing.
+///
+/// Credentials are cut by plain string handling before anything else -- up
+/// to the last `@` after the scheme -- because a password may hold a `/`,
+/// `?` or `#`, which would otherwise end the authority early and leave part
+/// of it in the output. Only then is the rest parsed to drop the query and
+/// fragment; if it doesn't parse, they're cut off at the first `?` or `#`.
 pub fn redact_url(url: &str) -> String {
-    if let Some(mut parsed) = reqwest::Url::parse(url).ok().filter(|u| u.has_host()) {
-        // Both only fail for URLs without a host, ruled out above.
-        let _ = parsed.set_username("");
-        let _ = parsed.set_password(None);
+    let (scheme, rest) = match url.find("://") {
+        Some(i) => url.split_at(i + 3),
+        None => ("", url),
+    };
+    let rest = match rest.rfind('@') {
+        Some(at) => &rest[at + 1..],
+        None => rest,
+    };
+    let url = format!("{scheme}{rest}");
+    if let Some(mut parsed) = reqwest::Url::parse(&url).ok().filter(|u| u.has_host()) {
         parsed.set_query(None);
         parsed.set_fragment(None);
         // `Url` always adds a `/` path to a bare host; the resolved API URL
         // never ends in one, so drop it again to print the value as given.
         return parsed.as_str().trim_end_matches('/').to_string();
     }
-    let without_query = url.split(['?', '#']).next().unwrap_or_default();
-    let (scheme, rest) = match without_query.find("://") {
-        Some(i) => without_query.split_at(i + 3),
-        None => ("", without_query),
-    };
-    let authority_end = rest.find('/').unwrap_or(rest.len());
-    let rest = match rest[..authority_end].rfind('@') {
-        Some(at) => &rest[at + 1..],
-        None => rest,
-    };
-    format!("{scheme}{rest}")
+    url.split(['?', '#']).next().unwrap_or_default().to_string()
 }
 
-#[derive(Debug)]
+/// `text` with every URL in it passed through [`redact_url`] -- for error
+/// messages from the HTTP stack, which quote the full request URL,
+/// credentials included.
+pub fn redact_urls_in(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(i) = rest.find("://") {
+        // The URL starts at its scheme, the run of letters before `://`.
+        let start = rest[..i]
+            .rfind(|c: char| !(c.is_ascii_alphanumeric() || matches!(c, '+' | '-' | '.')))
+            .map_or(0, |j| j + 1);
+        // ... and ends at whitespace or a closing quote/bracket around it.
+        let end = rest[i..]
+            .find(|c: char| c.is_whitespace() || matches!(c, ')' | '"' | '\'' | '>' | ']'))
+            .map_or(rest.len(), |j| i + j);
+        out += &rest[..start];
+        out += &redact_url(&rest[start..end]);
+        rest = &rest[end..];
+    }
+    out += rest;
+    out
+}
+
 pub struct Config {
     pub api_url: String,
     /// Which of flag, env var or stored profile supplied `api_url`.
@@ -214,6 +236,27 @@ pub struct Config {
     pub project: Option<String>,
     /// Where `project` came from; `None` when there is no project.
     pub project_source: Option<SettingSource>,
+    /// The API URL saved in the selected profile, when the profile was read;
+    /// tells whether a token or project from it belongs to `api_url`.
+    pub profile_api_url: Option<String>,
+}
+
+/// Never prints the token, so a `{:?}` in a log or a panic can't leak it.
+impl std::fmt::Debug for Config {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Config")
+            .field("api_url", &redact_url(&self.api_url))
+            .field("api_url_source", &self.api_url_source)
+            .field("token", &self.token.as_ref().map(|_| "<redacted>"))
+            .field("token_source", &self.token_source)
+            .field("project", &self.project)
+            .field("project_source", &self.project_source)
+            .field(
+                "profile_api_url",
+                &self.profile_api_url.as_deref().map(redact_url),
+            )
+            .finish()
+    }
 }
 
 impl Config {
@@ -260,15 +303,20 @@ impl Config {
         // the profile (fully-explicit api_url+token) and no --project/env was
         // given, a missing or unreadable file just means "no default", never
         // a hard failure of an otherwise-explicit command.
+        let fallback = if stored.is_none() && project_flag.is_none() && project_env.is_none() {
+            load_stored(profile).ok().flatten()
+        } else {
+            None
+        };
+        let saved = stored.as_ref().or(fallback.as_ref());
+        let profile_api_url = saved.map(|c| c.api_url.trim_end_matches('/').to_string());
         let project = project_flag
             .map(|p| (p, SettingSource::Flag))
             .or(project_env.map(|p| (p, SettingSource::Env)))
             .or_else(|| {
-                match &stored {
-                    Some(creds) => creds.project.clone(),
-                    None => load_stored(profile).ok().flatten().and_then(|c| c.project),
-                }
-                .map(|p| (p, SettingSource::Profile))
+                saved
+                    .and_then(|c| c.project.clone())
+                    .map(|p| (p, SettingSource::Profile))
             });
         let (project, project_source) = project.unzip();
 
@@ -284,6 +332,7 @@ impl Config {
             token_source,
             project,
             project_source,
+            profile_api_url,
         })
     }
 
@@ -295,18 +344,32 @@ impl Config {
             || self.project_source == Some(SettingSource::Profile)
     }
 
-    /// Whether the token comes from a different source than the API URL --
-    /// e.g. a URL from `WALDUR_API_URL` paired with a token saved for
-    /// another deployment -- so it may be sent somewhere it wasn't meant for.
-    pub fn token_source_differs(&self) -> bool {
-        self.token_source
-            .is_some_and(|source| source != self.api_url_source)
+    /// Whether a setting from `source` was saved in the profile for another
+    /// deployment than the one `api_url` points at: it came from the
+    /// profile while the URL didn't, and the profile's own URL differs.
+    fn saved_for_other_deployment(&self, source: Option<SettingSource>) -> bool {
+        source == Some(SettingSource::Profile)
+            && self.api_url_source != SettingSource::Profile
+            && self.profile_api_url.as_deref() != Some(self.api_url.as_str())
+    }
+
+    /// Whether the token was saved in the profile for another deployment
+    /// than `api_url` -- e.g. a stray `WALDUR_API_URL` pointing elsewhere --
+    /// so it is about to be sent somewhere it wasn't meant for.
+    pub fn token_from_other_deployment(&self) -> bool {
+        self.saved_for_other_deployment(self.token_source)
+    }
+
+    /// Whether the project scope was saved in the profile for another
+    /// deployment than `api_url`, so its UUID likely means nothing there.
+    pub fn project_from_other_deployment(&self) -> bool {
+        self.saved_for_other_deployment(self.project_source)
     }
 
     /// The `whoami` stderr header: where the API URL, token, profile and
-    /// project came from, plus a warning when the token and URL come from
-    /// different sources. Never prints the token, nor credentials or a
-    /// query string embedded in the URL.
+    /// project came from, plus a warning when the token or the project was
+    /// saved in the profile for another deployment than the URL. Never
+    /// prints the token, nor credentials or a query string in a URL.
     pub fn describe(&self, profile: &str, profile_source: ProfileSource) -> Vec<String> {
         let from = |source: SettingSource, flag: &str, env: &str| match source {
             SettingSource::Flag => format!("from {flag} flag"),
@@ -339,9 +402,18 @@ impl Config {
         if let Some(project) = &self.project {
             lines.push(format!("Active project scope: {project}"));
         }
-        if let (true, Some(token_from)) = (self.token_source_differs(), token_from) {
+        let saved_for = self.profile_api_url.as_deref().map(redact_url);
+        let saved_for = saved_for.as_deref().unwrap_or("another deployment");
+        if self.token_from_other_deployment() {
             lines.push(format!(
-                "Warning: the token {token_from} will be sent to {url}"
+                "Warning: the token from profile '{profile}' config, saved for {saved_for}, \
+                 will be sent to {url}"
+            ));
+        }
+        if self.project_from_other_deployment() {
+            lines.push(format!(
+                "Warning: the project scope from profile '{profile}' config was saved for \
+                 {saved_for}, not {url}"
             ));
         }
         lines

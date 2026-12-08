@@ -59,7 +59,7 @@ fn flag_wins_over_env_and_stored() {
     assert_eq!(cfg.api_url_source, SettingSource::Flag);
     assert_eq!(cfg.token.as_deref(), Some("flag-token"));
     assert_eq!(cfg.token_source, Some(SettingSource::Flag));
-    assert!(!cfg.token_source_differs());
+    assert!(!cfg.token_from_other_deployment());
 }
 
 #[test]
@@ -84,7 +84,7 @@ fn env_wins_over_stored_when_no_flag() {
     assert_eq!(cfg.api_url_source, SettingSource::Env);
     assert_eq!(cfg.token.as_deref(), Some("env-token"));
     assert_eq!(cfg.token_source, Some(SettingSource::Env));
-    assert!(!cfg.token_source_differs());
+    assert!(!cfg.token_from_other_deployment());
 }
 
 #[test]
@@ -108,7 +108,7 @@ fn falls_back_to_stored_profile_when_nothing_else_given() {
     assert_eq!(cfg.token.as_deref(), Some("stored-token"));
     assert_eq!(cfg.token_source, Some(SettingSource::Profile));
     assert!(cfg.uses_profile());
-    assert!(!cfg.token_source_differs());
+    assert!(!cfg.token_from_other_deployment());
 }
 
 #[test]
@@ -132,7 +132,7 @@ fn env_api_url_with_a_profile_token_is_a_detectable_mismatch() {
     assert_eq!(cfg.api_url_source, SettingSource::Env);
     assert_eq!(cfg.token.as_deref(), Some("stored-token"));
     assert_eq!(cfg.token_source, Some(SettingSource::Profile));
-    assert!(cfg.token_source_differs());
+    assert!(cfg.token_from_other_deployment());
 
     let lines = cfg.describe("default", ProfileSource::Default);
     assert_eq!(
@@ -141,7 +141,8 @@ fn env_api_url_with_a_profile_token_is_a_detectable_mismatch() {
             "API URL: https://env.example.com (from WALDUR_API_URL environment variable)",
             "Token: from profile 'default' config",
             "Profile: default (built-in default)",
-            "Warning: the token from profile 'default' config will be sent to https://env.example.com",
+            "Warning: the token from profile 'default' config, saved for \
+             https://stored.example.com, will be sent to https://env.example.com",
         ]
     );
     assert!(lines.iter().all(|l| !l.contains("stored-token")));
@@ -161,7 +162,7 @@ fn describe_without_a_token_or_profile_use() {
 
     assert_eq!(cfg.token_source, None);
     assert!(!cfg.uses_profile());
-    assert!(!cfg.token_source_differs());
+    assert!(!cfg.token_from_other_deployment());
     assert_eq!(
         cfg.describe("staging", ProfileSource::Flag),
         [
@@ -196,7 +197,7 @@ fn profile_counts_as_used_when_only_the_project_comes_from_it() {
 
     assert_eq!(cfg.project_source, Some(SettingSource::Profile));
     assert!(cfg.uses_profile());
-    assert!(!cfg.token_source_differs());
+    assert!(!cfg.token_from_other_deployment());
     assert_eq!(
         cfg.describe("default", ProfileSource::Default),
         [
@@ -204,8 +205,11 @@ fn profile_counts_as_used_when_only_the_project_comes_from_it() {
             "Token: from --token flag",
             "Profile: default (built-in default)",
             "Active project scope: stored-project",
+            "Warning: the project scope from profile 'default' config was saved for \
+             https://stored.example.com, not https://flag.example.com",
         ]
     );
+    assert!(cfg.project_from_other_deployment());
 }
 
 #[test]
@@ -230,11 +234,8 @@ fn describe_redacts_credentials_and_query_from_the_url() {
         lines[1],
         "Token: from WALDUR_ACCESS_TOKEN environment variable"
     );
-    assert_eq!(
-        lines.last().unwrap(),
-        "Warning: the token from WALDUR_ACCESS_TOKEN environment variable will be sent to \
-         https://waldur.example.com/api"
-    );
+    // A flag URL with an env token (the CI pattern) is not a mismatch.
+    assert_eq!(lines.len(), 3, "{lines:?}");
     for line in &lines {
         assert!(!line.contains("secret") && !line.contains("abc") && !line.contains("env-token"));
     }
@@ -267,10 +268,99 @@ fn redact_url_falls_back_to_string_surgery_when_unparseable() {
         config::redact_url("alice:pw@waldur.example.com/api?token=abc"),
         "waldur.example.com/api"
     );
+    // A password holding `/`, `?` or `#` must not end the userinfo early.
+    assert_eq!(
+        config::redact_url("https://alice:pa/ss@waldur.example.com/api"),
+        "https://waldur.example.com/api"
+    );
+    assert_eq!(
+        config::redact_url("https://alice:p?x@waldur.example.com/api"),
+        "https://waldur.example.com/api"
+    );
+    assert_eq!(
+        config::redact_url("https://alice:p#x@waldur.example.com/api?t=1"),
+        "https://waldur.example.com/api"
+    );
     // Invalid port -> parse error, credentials still dropped.
     assert_eq!(
         config::redact_url("https://alice:pw@waldur.example.com:99999/x?t=1"),
         "https://waldur.example.com:99999/x"
+    );
+}
+
+#[test]
+fn redact_urls_in_scrubs_every_url_in_a_message() {
+    assert_eq!(
+        config::redact_urls_in(
+            "error sending request for url (https://alice:pa/ss@waldur.example.com/api/x/?page=1): \
+             refused; see http://bob:pw@192.0.2.1/ too"
+        ),
+        "error sending request for url (https://waldur.example.com/api/x): refused; \
+         see http://192.0.2.1 too"
+    );
+    assert_eq!(config::redact_urls_in("no url here"), "no url here");
+}
+
+fn stored(api_url: &str, project: Option<&str>) -> StoredCredentials {
+    StoredCredentials {
+        api_url: api_url.to_string(),
+        token: "stored-token".to_string(),
+        project: project.map(str::to_string),
+    }
+}
+
+#[test]
+#[serial]
+fn flag_url_with_env_token_does_not_warn() {
+    let _iso = Isolated::new();
+    config::save_stored("default", &stored("https://stored.example.com", None)).unwrap();
+    std::env::set_var("WALDUR_ACCESS_TOKEN", "env-token");
+    let cfg = Config::resolve(
+        Some("https://flag.example.com".to_string()),
+        None,
+        None,
+        "default",
+    )
+    .unwrap();
+    assert!(!cfg.token_from_other_deployment());
+    let lines = cfg.describe("default", ProfileSource::Default);
+    assert!(lines.iter().all(|l| !l.starts_with("Warning")), "{lines:?}");
+}
+
+#[test]
+#[serial]
+fn env_url_equal_to_the_profiles_url_does_not_warn() {
+    let _iso = Isolated::new();
+    config::save_stored(
+        "default",
+        &stored("https://stored.example.com/", Some("stored-project")),
+    )
+    .unwrap();
+    std::env::set_var("WALDUR_API_URL", "https://stored.example.com");
+    let cfg = Config::resolve(None, None, None, "default").unwrap();
+    assert_eq!(cfg.token_source, Some(SettingSource::Profile));
+    assert!(!cfg.token_from_other_deployment());
+    assert!(!cfg.project_from_other_deployment());
+    let lines = cfg.describe("default", ProfileSource::Default);
+    assert!(lines.iter().all(|l| !l.starts_with("Warning")), "{lines:?}");
+}
+
+#[test]
+#[serial]
+fn debug_output_never_shows_the_token() {
+    let _iso = Isolated::new();
+    let cfg = Config::resolve(
+        Some("https://alice:pw@waldur.example.com".to_string()),
+        Some("very-secret-token".to_string()),
+        None,
+        "default",
+    )
+    .unwrap();
+    let debug = format!("{cfg:?}");
+    assert!(debug.contains("Some(\"<redacted>\")"), "{debug}");
+    assert!(
+        !debug.contains("very-secret-token") && !debug.contains("pw"),
+        "{debug}"
     );
 }
 

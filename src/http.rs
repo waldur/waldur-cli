@@ -92,6 +92,20 @@ pub fn auth_header_value(token: &str) -> String {
     }
 }
 
+/// A send error with the request URL taken out. reqwest's own `Display`
+/// appends `for url (...)` with any `user:password@` in the API URL intact,
+/// which an `Error:` line would then print; the retry middleware wraps the
+/// same error, so its text is scrubbed too. Callers add the method, path and
+/// [`crate::config::redact_url`]-ed base URL as context instead.
+pub(crate) fn redact_error(err: reqwest_middleware::Error) -> anyhow::Error {
+    match err {
+        reqwest_middleware::Error::Reqwest(err) => anyhow::Error::new(err.without_url()),
+        reqwest_middleware::Error::Middleware(err) => {
+            anyhow::anyhow!(crate::config::redact_urls_in(&format!("{err:#}")))
+        }
+    }
+}
+
 /// Sends one request and returns its parsed JSON body (`Value::Null` for an
 /// empty body, e.g. DELETE's 204 No Content).
 pub async fn call_one(
@@ -116,14 +130,17 @@ pub async fn call_one(
         req = req.header("Content-Type", "application/json").body(body.to_string());
     }
 
-    let response = req
-        .send()
-        .await
-        .with_context(|| format!("{method} {path} request failed"))?;
+    let response = req.send().await.map_err(redact_error).with_context(|| {
+        format!(
+            "{method} {path} request failed (API URL {})",
+            crate::config::redact_url(base_url)
+        )
+    })?;
     let status = response.status();
     let body_text = response
         .text()
         .await
+        .map_err(reqwest::Error::without_url)
         .with_context(|| format!("failed to read {method} {path} response body"))?;
 
     if !status.is_success() {

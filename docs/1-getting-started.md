@@ -130,17 +130,24 @@ Profile: default (built-in default)
   Profile: staging (from --profile flag, not used)
   ```
 
-When the URL and the token come from different places, `whoami` warns that the token will be
-sent to that URL. That's the usual sign of a stray `WALDUR_API_URL` left in one terminal,
-pairing another deployment's URL with the profile's saved token:
+When the token comes from the profile's saved config but the URL doesn't, and the URL differs
+from the one saved with that token, `whoami` warns that the token is about to be sent to
+another deployment. That's the usual sign of a stray `WALDUR_API_URL` left in one terminal:
 
 ```console
 $ WALDUR_API_URL=https://staging.example.com waldur-cli whoami
 API URL: https://staging.example.com (from WALDUR_API_URL environment variable)
 Token: from profile 'default' config
 Profile: default (built-in default)
-Warning: the token from profile 'default' config will be sent to https://staging.example.com
+Warning: the token from profile 'default' config, saved for https://waldur.example.com, will be sent to https://staging.example.com
 ```
+
+A saved default project gets the same check, since its UUID belongs to the deployment it was
+saved for. A URL and token that both come from flags or environment variables, as in CI, never
+warn, and neither does a `WALDUR_API_URL` equal to the profile's own URL.
+
+Error messages leave out credentials in the URL too, so a failed request doesn't undo the
+redaction.
 
 These lines, and the `Active project scope` line when a project is set, go to stderr in every
 output format; `--format json` stdout is the user object alone.

@@ -96,9 +96,17 @@ pub async fn fetch_all_streaming(
         if let Some(token) = token {
             req = req.header("Authorization", crate::http::auth_header_value(token));
         }
-        let response = req.send().await.with_context(|| {
-            format!("pagination request failed on page {page} (fetched {sent} item(s) before this)")
-        })?;
+        let response = req
+            .send()
+            .await
+            .map_err(crate::http::redact_error)
+            .with_context(|| {
+                format!(
+                    "pagination request failed on page {page} (fetched {sent} item(s) before \
+                     this; API URL {})",
+                    crate::config::redact_url(base_url)
+                )
+            })?;
         let status = response.status();
 
         if !status.is_success() {
@@ -121,9 +129,13 @@ pub async fn fetch_all_streaming(
         // .text() + serde_json::from_str rather than reqwest's `.json()`, so
         // we don't need reqwest's "json" feature enabled just for this one
         // call site.
-        let body_text = response.text().await.with_context(|| {
-            format!("failed to read page {page} body (fetched {sent} item(s) before this)")
-        })?;
+        let body_text = response
+            .text()
+            .await
+            .map_err(reqwest::Error::without_url)
+            .with_context(|| {
+                format!("failed to read page {page} body (fetched {sent} item(s) before this)")
+            })?;
         let items: Vec<serde_json::Value> = serde_json::from_str(&body_text).with_context(|| {
             format!("failed to parse page {page} body (fetched {sent} item(s) before this)")
         })?;

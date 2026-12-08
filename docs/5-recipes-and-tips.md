@@ -280,14 +280,14 @@ waldur-cli openstack instance list \
 
 - **`whoami` before anything destructive.** One command confirms which instance and identity
   your credentials currently resolve to, and where the API URL and token came from — cheap
-  insurance before a `delete`/`terminate`. It warns when the two came from different places:
+  insurance before a `delete`/`terminate`. It warns when a token saved for one deployment is about to go to another:
 
   ```console
   $ WALDUR_API_URL=https://staging.example.com waldur-cli whoami --format json
   API URL: https://staging.example.com (from WALDUR_API_URL environment variable)
   Token: from profile 'default' config
   Profile: default (built-in default)
-  Warning: the token from profile 'default' config will be sent to https://staging.example.com
+  Warning: the token from profile 'default' config, saved for https://waldur.example.com, will be sent to https://staging.example.com
   {
     "uuid": "3f2c9a1e0b7d4c6e8a5f1d2b3c4e5f60",
     "username": "alice",
