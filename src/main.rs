@@ -238,11 +238,7 @@ fn print_error(err: &anyhow::Error, format: OutputFormat) {
 }
 
 async fn run(cli: Cli) -> anyhow::Result<()> {
-    let profile = cli
-        .profile
-        .clone()
-        .or_else(|| std::env::var("WALDUR_PROFILE").ok())
-        .unwrap_or_else(|| config::DEFAULT_PROFILE.to_string());
+    let (profile, profile_source) = config::resolve_profile(cli.profile.clone());
 
     // Let the order-polling spinner know to stay quiet under --debug (its
     // request trace already reports each poll).
@@ -307,10 +303,13 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
         }
         Commands::Whoami => {
             let config = config::Config::resolve(cli.api_url, cli.token, cli.project, &profile)?;
-            // Surface the active project scope so it's never a silent surprise
-            // -- on stderr, so `--format json` stdout stays clean.
-            if let Some(project) = &config.project {
-                eprintln!("Active project scope: {project}");
+            // Surface where commands are going, which credentials go with
+            // them, and the active project scope, so none of it is a silent
+            // surprise -- on stderr, so `--format json` stdout stays clean.
+            // Printed before the request, so a wrong target shows even when
+            // the call itself fails.
+            for line in config.describe(&profile, profile_source) {
+                eprintln!("{line}");
             }
             return whoami(&config.api_url, config.token.as_deref(), cli.format).await;
         }
