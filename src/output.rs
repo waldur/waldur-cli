@@ -37,16 +37,16 @@ pub enum OutputFormat {
 /// `serde_json::Value` first and branch on whether it's an array, rather
 /// than requiring callers to know which shape their particular verb returns.
 ///
-/// A result reshaped by `--jmespath` (see [`crate::query::apply`]) no longer
-/// has the resource's shape, so table/tsv render it by its own: see
-/// [`render_table`].
+/// A result reshaped by `--jmespath` into something other than whole
+/// resources (see [`crate::query::apply`]) no longer has the resource's
+/// shape, so table/tsv render it by its own: see [`render_table`].
 pub fn print_result<T: Serialize>(value: &T, columns: &[&str], format: OutputFormat) -> Result<()> {
-    let reshaped = crate::query::take_reshaped();
+    let own_shape = crate::query::take_reshaped() == Some(crate::query::Reshaped::NewShape);
     let json = serde_json::to_value(value)?;
     match format {
         OutputFormat::Json => println!("{}", serde_json::to_string_pretty(&json)?),
-        OutputFormat::Table => print!("{}", render_table(&json, columns, reshaped)),
-        OutputFormat::Tsv => print!("{}", render_tsv(&json, columns, reshaped)),
+        OutputFormat::Table => print!("{}", render_table(&json, columns, own_shape)),
+        OutputFormat::Tsv => print!("{}", render_tsv(&json, columns, own_shape)),
         // Full result, not just `columns` -- table/tsv are deliberately
         // curated for human/shell scanning, but toon (like json) is meant
         // to be a complete, lossless representation an agent can rely on.
@@ -165,22 +165,20 @@ enum Layout<'a> {
     Lines(Vec<String>),
 }
 
-/// Lays `json` out for table/tsv. Without `reshaped`, `json` is the
+/// Lays `json` out for table/tsv. Unless `own_shape`, `json` is the
 /// resource (or a list of them, or an action's own body) and is shown by
-/// [`effective_columns`]. A `--jmespath` result can be any shape, so it is
-/// shown by its own: scalars and arrays of scalars as plain lines, and
-/// objects by their own keys. Objects that still carry every one of the
-/// resource's columns -- what a filter such as `[?state=='OK']` leaves --
-/// keep the columns, as without `--jmespath`; a projection onto some of
-/// them, or onto other keys, gets its own.
-fn layout<'a>(json: &'a serde_json::Value, columns: &[&'a str], reshaped: bool) -> Layout<'a> {
+/// [`effective_columns`]. With `own_shape` -- a `--jmespath` result that is
+/// no longer made of whole resources, see [`crate::query::Reshaped`] -- it
+/// is shown by its own: scalars and arrays of scalars as plain lines, and
+/// objects by their own keys.
+fn layout<'a>(json: &'a serde_json::Value, columns: &[&'a str], own_shape: bool) -> Layout<'a> {
     use serde_json::Value;
     let rows: Vec<&Value> = match json {
         Value::Array(items) => items.iter().collect(),
-        Value::Null if !reshaped => Vec::new(),
+        Value::Null if !own_shape => Vec::new(),
         other => vec![other],
     };
-    if !reshaped {
+    if !own_shape {
         return Layout::Rows {
             columns: effective_columns(json, columns),
             rows,
@@ -201,13 +199,11 @@ fn layout<'a>(json: &'a serde_json::Value, columns: &[&'a str], reshaped: bool) 
             }
         }
     }
-    let has_every_column = rows.iter().all(|row| {
-        columns
-            .iter()
-            .all(|column| row.as_object().is_some_and(|o| o.contains_key(*column)))
-    });
-    // Also true for an empty list, which has no keys of its own to show.
-    let columns = if has_every_column {
+    // JMESPath returns an object's keys sorted; a projection onto exactly
+    // the resource's columns shows them in the resource's order instead. An
+    // empty list has no keys of its own, so it keeps the columns' header.
+    let same_keys = own.len() == columns.len() && columns.iter().all(|c| own.contains(c));
+    let columns = if same_keys || own.is_empty() {
         columns.to_vec()
     } else {
         own
@@ -223,10 +219,11 @@ fn raw_text(value: &serde_json::Value) -> String {
 }
 
 /// Renders `json` as tab-separated rows (or plain lines, see [`Layout`]),
-/// each ending in a newline. `reshaped` says `--jmespath` produced `json`.
-pub fn render_tsv(json: &serde_json::Value, columns: &[&str], reshaped: bool) -> String {
+/// each ending in a newline. `own_shape` renders `json` by its own shape
+/// rather than the resource's `columns`.
+pub fn render_tsv(json: &serde_json::Value, columns: &[&str], own_shape: bool) -> String {
     let mut out = String::new();
-    match layout(json, columns, reshaped) {
+    match layout(json, columns, own_shape) {
         Layout::Lines(lines) => {
             for line in lines {
                 out += &tsv_escape(&line);
@@ -256,9 +253,10 @@ fn tsv_escape(s: &str) -> String {
 }
 
 /// Renders `json` as a table (or plain lines, see [`Layout`]), ending in a
-/// newline. `reshaped` says `--jmespath` produced `json`.
-pub fn render_table(json: &serde_json::Value, columns: &[&str], reshaped: bool) -> String {
-    let (columns, rows) = match layout(json, columns, reshaped) {
+/// newline. `own_shape` renders `json` by its own shape rather than the
+/// resource's `columns`.
+pub fn render_table(json: &serde_json::Value, columns: &[&str], own_shape: bool) -> String {
+    let (columns, rows) = match layout(json, columns, own_shape) {
         Layout::Lines(lines) => return lines.iter().map(|line| format!("{line}\n")).collect(),
         Layout::Rows { columns, rows } => (columns, rows),
     };

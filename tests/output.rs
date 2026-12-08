@@ -84,12 +84,41 @@ fn rows_differing_in_keys_get_every_key_once() {
 }
 
 #[test]
-fn filtered_resources_keep_the_resource_columns() {
-    // `[?state=='OK']` leaves whole resources, extra fields and all.
-    let value = json!([
-        {"uuid": "u1", "address": "198.51.100.23", "state": "OK", "port": null, "name": "x"}
-    ]);
+fn projection_onto_every_column_plus_extras_keeps_the_extras() {
+    // `[].{uuid: uuid, address: address, state: state, port: port}`
+    let value = json!([{"address": "198.51.100.23", "port": null, "state": "OK", "uuid": "u1"}]);
+    assert_eq!(
+        render_tsv(&value, COLUMNS, true),
+        "198.51.100.23\t-\tOK\tu1\n"
+    );
+    let table = render_table(&value, COLUMNS, true);
+    assert!(table.contains("port"), "{table}");
+}
+
+#[test]
+fn projection_onto_exactly_the_columns_keeps_their_order() {
+    let value = json!([{"address": "198.51.100.23", "state": "OK", "uuid": "u1"}]);
     assert_eq!(render_tsv(&value, COLUMNS, true), "u1\t198.51.100.23\tOK\n");
+}
+
+#[test]
+fn filtered_whole_resources_keep_the_resource_columns() {
+    // `[?state=='OK']` leaves whole resources, which `query::apply` marks
+    // as such, so they're rendered like an unreshaped list.
+    let fetched = json!([
+        {"uuid": "u1", "address": "198.51.100.23", "state": "OK", "port": null, "name": "x"},
+        {"uuid": "u2", "address": "198.51.100.24", "state": "ERRED", "port": null, "name": "y"}
+    ]);
+    waldur_cli::query::take_reshaped();
+    let value = waldur_cli::query::apply(fetched, "[?state=='OK']").unwrap();
+    assert_eq!(
+        waldur_cli::query::take_reshaped(),
+        Some(waldur_cli::query::Reshaped::WholeObjects)
+    );
+    assert_eq!(
+        render_tsv(&value, COLUMNS, false),
+        "u1\t198.51.100.23\tOK\n"
+    );
 }
 
 #[test]
