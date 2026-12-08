@@ -22,7 +22,7 @@ waldur-cli openstack floating-ip attach-to-port --generate-skeleton
 ```
 
 ```bash
-waldur-cli openstack floating-ip attach-to-port <uuid> --request '{"port":""}'
+waldur-cli openstack floating-ip attach-to-port <uuid> --request '{"fixed_ip_address":null,"port":"","replace_existing":null}'
 ```
 
 ## Global options

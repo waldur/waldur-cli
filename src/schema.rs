@@ -200,6 +200,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -951,6 +956,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -1694,6 +1704,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -2202,6 +2217,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -2734,6 +2754,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -3181,6 +3206,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -3640,6 +3670,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -3744,7 +3779,9 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "attach-to-port"
       ],
       "request_skeleton": {
-        "port": ""
+        "fixed_ip_address": null,
+        "port": "",
+        "replace_existing": null
       },
       "type": "action"
     },
@@ -3990,6 +4027,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -4581,6 +4623,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -5283,6 +5330,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -5408,6 +5460,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -5662,6 +5719,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -6196,6 +6258,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -6626,6 +6693,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -6992,6 +7064,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -7543,6 +7620,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -7910,6 +7992,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -8440,6 +8527,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -8814,6 +8906,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "string"
         },
         {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
+          "type": "string"
+        },
+        {
           "description": "Output format",
           "global": true,
           "name": "--format",
@@ -8976,6 +9073,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {
@@ -9302,6 +9404,11 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "name": "uuid",
           "positional": true,
           "required": true,
+          "type": "string"
+        },
+        {
+          "description": "JMESPath expression for client-side output reshaping",
+          "name": "--jmespath",
           "type": "string"
         },
         {

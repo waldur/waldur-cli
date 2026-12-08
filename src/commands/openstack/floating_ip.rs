@@ -28,8 +28,8 @@ const FILTER_SPEC: &[(&str, crate::filter::FilterKind)] = &[
     ("tenant", crate::filter::FilterKind::Str),
     ("tenant_uuid", crate::filter::FilterKind::Str),
 ];
-const ATTACH_TO_PORT_SKELETON: &str = "{\n  \"port\": \"\"\n}";
-const ATTACH_TO_PORT_REQUEST_SCHEMA: &str = "{\"properties\":{\"port\":{\"format\":\"uri\",\"type\":\"string\"}},\"required\":[\"port\"],\"type\":\"object\"}";
+const ATTACH_TO_PORT_SKELETON: &str = "{\n  \"fixed_ip_address\": null,\n  \"port\": \"\",\n  \"replace_existing\": null\n}";
+const ATTACH_TO_PORT_REQUEST_SCHEMA: &str = "{\"properties\":{\"fixed_ip_address\":{\"format\":\"ipv4\",\"type\":\"string\"},\"port\":{\"format\":\"uri\",\"type\":\"string\"},\"replace_existing\":{\"type\":\"boolean\"}},\"required\":[\"port\"],\"type\":\"object\"}";
 ///OpenStack floating IPs
 #[derive(clap::Subcommand, Debug)]
 pub enum FloatingIpCommand {
@@ -129,6 +129,12 @@ pub struct FloatingIpListArgs {
 #[derive(clap::Args, Debug)]
 pub struct FloatingIpGetArgs {
     pub uuid: String,
+    /// Reshape/narrow the fetched object with a JMESPath expression
+    /// (https://jmespath.org), client-side -- e.g. name (printed
+    /// bare) or {name: name, uuid: uuid}. Applied after fetching,
+    /// before rendering in --format.
+    #[arg(long)]
+    pub jmespath: Option<String>,
 }
 #[derive(clap::Args, Debug)]
 pub struct FloatingIpDeleteArgs {
@@ -244,7 +250,9 @@ pub async fn run(
                     }
                 }
                 None => {
-                    if matches!(format, crate ::output::OutputFormat::Table) {
+                    if matches!(format, crate ::output::OutputFormat::Table)
+                        && args.jmespath.is_none()
+                    {
                         for f in COLUMNS {
                             query_params.push(("field".to_string(), (*f).to_string()));
                         }
@@ -294,6 +302,10 @@ pub async fn run(
                     None,
                 )
                 .await?;
+            let result = match &args.jmespath {
+                Some(expr) => crate::query::apply(result, expr)?,
+                None => result,
+            };
             crate::output::print_result(&result, COLUMNS, format)?;
         }
         FloatingIpCommand::Delete(args) => {

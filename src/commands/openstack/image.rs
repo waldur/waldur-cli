@@ -46,6 +46,12 @@ pub struct ImageListArgs {
 #[derive(clap::Args, Debug)]
 pub struct ImageGetArgs {
     pub uuid: String,
+    /// Reshape/narrow the fetched object with a JMESPath expression
+    /// (https://jmespath.org), client-side -- e.g. name (printed
+    /// bare) or {name: name, uuid: uuid}. Applied after fetching,
+    /// before rendering in --format.
+    #[arg(long)]
+    pub jmespath: Option<String>,
 }
 impl ImageCommand {
     /// Whether this command talks to the API. `false` only for
@@ -76,7 +82,9 @@ pub async fn run(
                     }
                 }
                 None => {
-                    if matches!(format, crate ::output::OutputFormat::Table) {
+                    if matches!(format, crate ::output::OutputFormat::Table)
+                        && args.jmespath.is_none()
+                    {
                         for f in COLUMNS {
                             query_params.push(("field".to_string(), (*f).to_string()));
                         }
@@ -126,6 +134,10 @@ pub async fn run(
                     None,
                 )
                 .await?;
+            let result = match &args.jmespath {
+                Some(expr) => crate::query::apply(result, expr)?,
+                None => result,
+            };
             crate::output::print_result(&result, COLUMNS, format)?;
         }
     }

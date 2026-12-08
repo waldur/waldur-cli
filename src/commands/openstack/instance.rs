@@ -176,6 +176,12 @@ pub struct InstanceGetArgs {
     /// instead of printing it.
     #[arg(long)]
     pub web: bool,
+    /// Reshape/narrow the fetched object with a JMESPath expression
+    /// (https://jmespath.org), client-side -- e.g. name (printed
+    /// bare) or {name: name, uuid: uuid}. Applied after fetching,
+    /// before rendering in --format.
+    #[arg(long, conflicts_with = "web")]
+    pub jmespath: Option<String>,
 }
 #[derive(clap::Args, Debug)]
 #[command(
@@ -411,7 +417,9 @@ pub async fn run(
                     }
                 }
                 None => {
-                    if matches!(format, crate ::output::OutputFormat::Table) {
+                    if matches!(format, crate ::output::OutputFormat::Table)
+                        && args.jmespath.is_none()
+                    {
                         for f in COLUMNS {
                             query_params.push(("field".to_string(), (*f).to_string()));
                         }
@@ -478,6 +486,10 @@ pub async fn run(
                 crate::web::open_in_browser(&url);
                 return Ok(());
             }
+            let result = match &args.jmespath {
+                Some(expr) => crate::query::apply(result, expr)?,
+                None => result,
+            };
             crate::output::print_result(&result, COLUMNS, format)?;
         }
         InstanceCommand::Update(args) => {
