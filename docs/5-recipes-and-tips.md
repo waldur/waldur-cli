@@ -178,33 +178,40 @@ matches either one (and the name), so look the IP up with that rather than
 
 Every lookup below goes through a small `only` function, so a typo, a missing IP or an
 ambiguous match stops the recipe with a message instead of carrying an empty or wrong UUID
-into the next command. Look before you change anything:
+into the next command. The blocks paste into bash or zsh as they are; in an interactive zsh
+without `setopt interactivecomments` (the default), each comment line prints
+`command not found: #`, which is harmless. Look before you change anything:
 
 ```bash
-# Prints the single element of a JSON array; fails loudly on zero or several.
-only() {  # usage: only <what> <json array>
+# only WHAT JSON-ARRAY prints the single element of the array,
+# and fails loudly when it holds none or several
+only() {
   [ "$(jq length <<<"$2")" = 1 ] || { echo "expected one $1, found: $2" >&2; return 1; }
   jq -er '.[0]' <<<"$2"
 }
 
-IP="203.0.113.10"  # replace with the floating IP's public address
+# replace with the public address of the floating IP
+IP="203.0.113.10"
 
-# 1. the floating IP, by its public address. query= is a substring match (it would also
-#    find 203.0.113.100), so the --jmespath keeps the exact matches. SRC_PORT is kept for
-#    a rollback, and is empty if the floating IP isn't attached to any port yet
+# 1. the floating IP, by its public address. query= is a substring match,
+#    it would also find 203.0.113.100, so the jmespath keeps exact matches.
+#    SRC_PORT is kept for a rollback, and stays empty if the IP is unattached
+SRC_PORT=
 FIP=$(only "floating IP for $IP" "$(waldur-cli openstack floating-ip list \
   --filter query="$IP" --format json \
   --jmespath "[?address=='$IP' || external_address=='$IP'].uuid")") &&
   SRC_PORT=$(waldur-cli openstack floating-ip get "$FIP" --format json | jq -er '.port // ""') &&
   echo "floating IP $FIP, currently on port: ${SRC_PORT:-none}"
 
-# 2. the target instance's ports and their fixed IPs -- pick the port to use
-TARGET="<target-instance-uuid>"  # replace with the target instance's UUID
+# 2. the ports of the target instance and their fixed IPs, to pick one from.
+#    Replace with the UUID of the target instance
+TARGET="<target-instance-uuid>"
 waldur-cli openstack instance get "$TARGET" --format json \
   | jq '.ports[] | {url, subnet_name, fixed_ips: [.fixed_ips[].ip_address]}'
-PORT="https://waldur.example.com/api/openstack-ports/<uuid>/"  # replace with that port's url
+# replace with the url of the chosen port
+PORT="https://waldur.example.com/api/openstack-ports/<uuid>/"
 
-# 3. what's on that port already
+# 3. what is on that port already
 waldur-cli openstack port get "$(basename "$PORT")" --format json \
   | jq '{fixed_ips: [.fixed_ips[].ip_address], floating_ip_addresses}'
 ```
@@ -218,7 +225,7 @@ targeted, since `attach-to-port` takes only the port -- unless `attach-to-port
 Then move it, and wait for the action to finish either way:
 
 ```bash
-# 4. attach-to-port on an IP that's still attached elsewhere moves it in one step
+# 4. attach-to-port on an IP still attached elsewhere moves it in one step
 waldur-cli openstack floating-ip attach-to-port "$FIP" --request "{\"port\": \"$PORT\"}"
 waldur-cli openstack floating-ip wait "$FIP" --jmespath "state=='OK' || state=='ERRED'"
 
@@ -257,7 +264,8 @@ old instance no longer answers on that address; the address is unreachable until
 To replace it, detach it first (it stays allocated in the tenant), then do steps 4 and 5:
 
 ```bash
-OLD_IP="198.51.100.31"  # replace with the address from step 3's floating_ip_addresses
+# replace with the address from floating_ip_addresses in step 3
+OLD_IP="198.51.100.31"
 OLD=$(only "floating IP for $OLD_IP" "$(waldur-cli openstack floating-ip list \
   --filter query="$OLD_IP" --format json \
   --jmespath "[?address=='$OLD_IP' || external_address=='$OLD_IP'].uuid")") &&
