@@ -98,13 +98,14 @@ waldur-cli auth ssh-key list
 
 ### whoami
 
-`whoami` shows who the currently-resolved credentials belong to, and which instance and
-profile they resolved to, without changing anything. Run it before a destructive command to
-confirm you're pointed at the right instance and identity:
+`whoami` shows who the currently-resolved credentials belong to, which instance they point
+at, and where the URL and token came from, without changing anything. Run it before a
+destructive command to confirm you're pointed at the right instance and identity:
 
 ```console
 $ waldur-cli whoami
 API URL: https://waldur.example.com (from profile 'default' config)
+Token: from profile 'default' config
 Profile: default (built-in default)
 ┌──────────────────────────────────┬──────────┬───────────────┬───────────────────┐
 │ uuid                             ┆ username ┆ full_name     ┆ email             │
@@ -113,12 +114,36 @@ Profile: default (built-in default)
 └──────────────────────────────────┴──────────┴───────────────┴───────────────────┘
 ```
 
-The `API URL` and `Profile` lines say where each value came from — a flag (`--api-url`,
-`--profile`), an environment variable (`WALDUR_API_URL`, `WALDUR_PROFILE`), or the profile's
-saved config — so a stray `WALDUR_API_URL` left in one terminal shows up here instead of in a
-command against the wrong deployment. They, and the `Active project scope` line when a
-project is set, go to stderr in every output format; `--format json` stdout is the user
-object alone.
+- `API URL` says where the URL came from: the `--api-url` flag, the `WALDUR_API_URL`
+  environment variable, or the profile's saved config. Any `user:password@` part, query
+  string and fragment are left out of the printed URL.
+- `Token` says where the token came from (`--token`, `WALDUR_ACCESS_TOKEN`, the profile's
+  saved config, or `none`). The token itself is never printed.
+- `Profile` names the selected profile and how it was selected (`--profile`,
+  `WALDUR_PROFILE`, or the built-in default). When nothing was read from it, because flags
+  and environment variables supplied everything, the line ends in `not used`:
+
+  ```console
+  $ waldur-cli --profile staging --api-url https://waldur.example.com --token "$TOKEN" whoami
+  API URL: https://waldur.example.com (from --api-url flag)
+  Token: from --token flag
+  Profile: staging (from --profile flag, not used)
+  ```
+
+When the URL and the token come from different places, `whoami` warns that the token will be
+sent to that URL. That's the usual sign of a stray `WALDUR_API_URL` left in one terminal,
+pairing another deployment's URL with the profile's saved token:
+
+```console
+$ WALDUR_API_URL=https://staging.example.com waldur-cli whoami
+API URL: https://staging.example.com (from WALDUR_API_URL environment variable)
+Token: from profile 'default' config
+Profile: default (built-in default)
+Warning: the token from profile 'default' config will be sent to https://staging.example.com
+```
+
+These lines, and the `Active project scope` line when a project is set, go to stderr in every
+output format; `--format json` stdout is the user object alone.
 
 ## Multiple deployments (`--profile`)
 

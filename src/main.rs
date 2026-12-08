@@ -303,26 +303,13 @@ async fn run(cli: Cli) -> anyhow::Result<()> {
         }
         Commands::Whoami => {
             let config = config::Config::resolve(cli.api_url, cli.token, cli.project, &profile)?;
-            // Surface where commands are going, and the active project scope,
-            // so none of it is a silent surprise -- on stderr, so `--format
-            // json` stdout stays clean. Printed before the request, so a
-            // wrong target shows even when the call itself fails.
-            let api_url_from = match config.api_url_source {
-                config::Source::Flag => "from --api-url flag".to_string(),
-                config::Source::Env => "from WALDUR_API_URL environment variable".to_string(),
-                config::Source::Profile | config::Source::Default => {
-                    format!("from profile '{profile}' config")
-                }
-            };
-            let profile_from = match profile_source {
-                config::Source::Flag => "from --profile flag",
-                config::Source::Env => "from WALDUR_PROFILE environment variable",
-                config::Source::Profile | config::Source::Default => "built-in default",
-            };
-            eprintln!("API URL: {} ({api_url_from})", config.api_url);
-            eprintln!("Profile: {profile} ({profile_from})");
-            if let Some(project) = &config.project {
-                eprintln!("Active project scope: {project}");
+            // Surface where commands are going, which credentials go with
+            // them, and the active project scope, so none of it is a silent
+            // surprise -- on stderr, so `--format json` stdout stays clean.
+            // Printed before the request, so a wrong target shows even when
+            // the call itself fails.
+            for line in config.describe(&profile, profile_source) {
+                eprintln!("{line}");
             }
             return whoami(&config.api_url, config.token.as_deref(), cli.format).await;
         }
