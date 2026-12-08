@@ -10,7 +10,7 @@
 //! would overwrite and delete the developer's real saved credentials.
 
 use serial_test::serial;
-use waldur_cli::config::{self, Config, StoredCredentials};
+use waldur_cli::config::{self, Config, Source, StoredCredentials};
 
 /// Points XDG_CONFIG_HOME and HOME at a fresh tempdir and clears the env vars
 /// Config::resolve reads, so each test starts from a clean, isolated slate
@@ -27,6 +27,7 @@ impl Isolated {
         std::env::remove_var("WALDUR_API_URL");
         std::env::remove_var("WALDUR_ACCESS_TOKEN");
         std::env::remove_var("WALDUR_PROJECT");
+        std::env::remove_var("WALDUR_PROFILE");
         Self { _dir: dir }
     }
 }
@@ -55,6 +56,7 @@ fn flag_wins_over_env_and_stored() {
     .unwrap();
 
     assert_eq!(cfg.api_url, "https://flag.example.com");
+    assert_eq!(cfg.api_url_source, Source::Flag);
     assert_eq!(cfg.token.as_deref(), Some("flag-token"));
 }
 
@@ -77,6 +79,7 @@ fn env_wins_over_stored_when_no_flag() {
     let cfg = Config::resolve(None, None, None, "default").unwrap();
 
     assert_eq!(cfg.api_url, "https://env.example.com");
+    assert_eq!(cfg.api_url_source, Source::Env);
     assert_eq!(cfg.token.as_deref(), Some("env-token"));
 }
 
@@ -97,7 +100,51 @@ fn falls_back_to_stored_profile_when_nothing_else_given() {
     let cfg = Config::resolve(None, None, None, "default").unwrap();
 
     assert_eq!(cfg.api_url, "https://stored.example.com");
+    assert_eq!(cfg.api_url_source, Source::Profile);
     assert_eq!(cfg.token.as_deref(), Some("stored-token"));
+}
+
+#[test]
+#[serial]
+fn api_url_source_is_env_even_when_the_token_comes_from_the_profile() {
+    let _iso = Isolated::new();
+    std::env::set_var("WALDUR_API_URL", "https://env.example.com");
+    config::save_stored(
+        "default",
+        &StoredCredentials {
+            api_url: "https://stored.example.com".to_string(),
+            token: "stored-token".to_string(),
+            project: None,
+        },
+    )
+    .unwrap();
+
+    let cfg = Config::resolve(None, None, None, "default").unwrap();
+
+    assert_eq!(cfg.api_url, "https://env.example.com");
+    assert_eq!(cfg.api_url_source, Source::Env);
+    assert_eq!(cfg.token.as_deref(), Some("stored-token"));
+}
+
+#[test]
+#[serial]
+fn profile_precedence_flag_then_env_then_default() {
+    let _iso = Isolated::new();
+    assert_eq!(
+        config::resolve_profile(None),
+        (config::DEFAULT_PROFILE.to_string(), Source::Default)
+    );
+
+    std::env::set_var("WALDUR_PROFILE", "staging");
+    assert_eq!(
+        config::resolve_profile(None),
+        ("staging".to_string(), Source::Env)
+    );
+
+    assert_eq!(
+        config::resolve_profile(Some("prod".to_string())),
+        ("prod".to_string(), Source::Flag)
+    );
 }
 
 #[test]

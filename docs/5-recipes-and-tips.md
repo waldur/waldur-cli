@@ -16,7 +16,7 @@ waldur-cli login --profile staging --api-url https://staging.example.com --token
 
 # in a given terminal:
 export WALDUR_PROFILE=staging
-waldur-cli whoami            # confirm before doing anything
+waldur-cli whoami            # confirm the API URL and profile before doing anything
 waldur-cli team customer list
 ```
 
@@ -279,7 +279,23 @@ waldur-cli openstack instance list \
   free.
 
 - **`whoami` before anything destructive.** One command confirms which instance and identity
-  your credentials currently resolve to — cheap insurance before a `delete`/`terminate`.
+  your credentials currently resolve to, and where the API URL and profile came from — cheap
+  insurance before a `delete`/`terminate`:
+
+  ```console
+  $ WALDUR_API_URL=https://staging.example.com waldur-cli whoami --format json
+  API URL: https://staging.example.com (from WALDUR_API_URL environment variable)
+  Profile: default (built-in default)
+  {
+    "uuid": "3f2c9a1e0b7d4c6e8a5f1d2b3c4e5f60",
+    "username": "alice",
+    "full_name": "Alice Example",
+    "email": "alice@example.com"
+  }
+  ```
+
+  The first two lines go to stderr in every format, so `--format json` stdout stays the
+  user object.
 
 - **`--dry-run` before a mutation you're unsure of.** It validates and prints the exact
   request (with any defaults filled in) without sending it — see

@@ -139,9 +139,35 @@ pub fn delete_stored(profile: &str) -> Result<bool> {
     Ok(existed)
 }
 
+/// Where a resolved setting came from, so `whoami` can say which source won.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Source {
+    /// A command-line flag (`--api-url`, `--profile`).
+    Flag,
+    /// An environment variable (`WALDUR_API_URL`, `WALDUR_PROFILE`).
+    Env,
+    /// The selected profile in the credentials file.
+    Profile,
+    /// Nothing given; the built-in default ([`DEFAULT_PROFILE`]).
+    Default,
+}
+
+/// The profile to use: `--profile` > `WALDUR_PROFILE` > [`DEFAULT_PROFILE`].
+pub fn resolve_profile(profile_flag: Option<String>) -> (String, Source) {
+    if let Some(profile) = profile_flag {
+        return (profile, Source::Flag);
+    }
+    match std::env::var("WALDUR_PROFILE") {
+        Ok(profile) => (profile, Source::Env),
+        Err(_) => (DEFAULT_PROFILE.to_string(), Source::Default),
+    }
+}
+
 #[derive(Debug)]
 pub struct Config {
     pub api_url: String,
+    /// Which of flag, env var or stored profile supplied `api_url`.
+    pub api_url_source: Source,
     pub token: Option<String>,
     /// The project (UUID) commands should scope to, if any --
     /// `--project` > `WALDUR_PROJECT` > the profile's saved default.
@@ -168,9 +194,14 @@ impl Config {
         let stored = if need_stored { load_stored(profile)? } else { None };
 
         let api_url = api_url_flag
-            .or(api_url_env)
-            .or_else(|| stored.as_ref().map(|c| c.api_url.clone()));
-        let Some(api_url) = api_url else {
+            .map(|url| (url, Source::Flag))
+            .or(api_url_env.map(|url| (url, Source::Env)))
+            .or_else(|| {
+                stored
+                    .as_ref()
+                    .map(|c| (c.api_url.clone(), Source::Profile))
+            });
+        let Some((api_url, api_url_source)) = api_url else {
             let hint = if profile == DEFAULT_PROFILE {
                 "run `waldur-cli login`".to_string()
             } else {
@@ -195,6 +226,7 @@ impl Config {
         let token = token_flag.or(token_env).or_else(|| stored.map(|c| c.token));
         Ok(Self {
             api_url,
+            api_url_source,
             token,
             project,
         })

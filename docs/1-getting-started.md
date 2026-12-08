@@ -98,13 +98,27 @@ waldur-cli auth ssh-key list
 
 ### whoami
 
-`whoami` shows who the currently-resolved credentials belong to — whichever source they came
-from — without changing anything. Run it before a destructive command to confirm you're
-pointed at the right instance and identity:
+`whoami` shows who the currently-resolved credentials belong to, and which instance and
+profile they resolved to, without changing anything. Run it before a destructive command to
+confirm you're pointed at the right instance and identity:
 
-```bash
-waldur-cli whoami
+```console
+$ waldur-cli whoami
+API URL: https://waldur.example.com (from profile 'default' config)
+Profile: default (built-in default)
+┌──────────────────────────────────┬──────────┬───────────────┬───────────────────┐
+│ uuid                             ┆ username ┆ full_name     ┆ email             │
+╞══════════════════════════════════╪══════════╪═══════════════╪═══════════════════╡
+│ 3f2c9a1e0b7d4c6e8a5f1d2b3c4e5f60 ┆ alice    ┆ Alice Example ┆ alice@example.com │
+└──────────────────────────────────┴──────────┴───────────────┴───────────────────┘
 ```
+
+The `API URL` and `Profile` lines say where each value came from — a flag (`--api-url`,
+`--profile`), an environment variable (`WALDUR_API_URL`, `WALDUR_PROFILE`), or the profile's
+saved config — so a stray `WALDUR_API_URL` left in one terminal shows up here instead of in a
+command against the wrong deployment. They, and the `Active project scope` line when a
+project is set, go to stderr in every output format; `--format json` stdout is the user
+object alone.
 
 ## Multiple deployments (`--profile`)
 
@@ -161,9 +175,9 @@ list, or a `project` field in a `provision`/order body, overrides the ambient sc
 
 !!! note
     `--profile` and `--project` are different axes: `--profile` selects *which deployment +
-    token*; `--project` selects *which project within it*. `whoami` prints the active project
-    scope (to stderr, so it never pollutes `--format json` output) — a cheap way to confirm
-    it before a scoped command.
+    token*; `--project` selects *which project within it*. `whoami` prints the active
+    profile and project scope (to stderr, so it never pollutes `--format json` output) — a
+    cheap way to confirm both before a scoped command.
 
 ## Output formats
 
