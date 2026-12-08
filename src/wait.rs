@@ -50,7 +50,7 @@ pub async fn wait_for(
 
     loop {
         let value = crate::http::call_one(base_url, token, reqwest::Method::GET, path, None).await?;
-        let condition = crate::query::apply(value.clone(), jmespath_expr)?;
+        let condition = crate::query::evaluate(value.clone(), jmespath_expr)?;
 
         if condition_met(&condition) {
             spinner.clear();
