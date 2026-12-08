@@ -1,7 +1,7 @@
 //! Tests for `--jmespath` client-side reshaping (src/query.rs).
 
 use serde_json::json;
-use waldur_cli::query::apply;
+use waldur_cli::query::{apply, evaluate, take_reshaped};
 
 #[test]
 fn projects_a_field_across_an_array() {
@@ -41,7 +41,7 @@ fn indexes_a_single_element() {
 fn invalid_expression_is_a_clear_error() {
     let value = json!([]);
     let err = apply(value, "[").unwrap_err();
-    assert!(err.to_string().contains("invalid --query expression"));
+    assert!(err.to_string().contains("invalid --jmespath expression"));
 }
 
 #[test]
@@ -51,4 +51,27 @@ fn nonexistent_field_yields_null_not_error() {
     let value = json!({"name": "Acme"});
     let result = apply(value, "nope").unwrap();
     assert_eq!(result, serde_json::Value::Null);
+}
+
+#[test]
+fn apply_marks_the_result_as_reshaped_once() {
+    take_reshaped();
+    apply(json!({"name": "Acme"}), "name").unwrap();
+    assert!(take_reshaped());
+    assert!(!take_reshaped(), "taking the mark clears it");
+}
+
+#[test]
+fn evaluate_does_not_mark_the_result_as_reshaped() {
+    take_reshaped();
+    // `wait` evaluates its condition, then prints the unreshaped object.
+    let result = evaluate(json!({"state": "OK"}), "state=='OK'").unwrap();
+    assert_eq!(result, json!(true));
+    assert!(!take_reshaped());
+}
+
+#[test]
+fn evaluation_errors_name_the_flag() {
+    let err = evaluate(json!({"a": 1}), "abs(a, a)").unwrap_err();
+    assert!(err.to_string().contains("--jmespath"), "{err}");
 }

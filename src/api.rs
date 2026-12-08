@@ -58,7 +58,7 @@ pub async fn run(
 
     let result = crate::http::call_one(base_url, token, method, &path, body.as_deref()).await?;
     let result = match jmespath {
-        Some(expr) => crate::query::apply(result, expr)?,
+        Some(expr) => crate::query::evaluate(result, expr)?,
         None => result,
     };
     print_raw_json(&result, format)

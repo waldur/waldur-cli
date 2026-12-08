@@ -171,6 +171,12 @@ waldur-cli openstack instance list --jmespath '[].{name: name, state: state}'
 waldur-cli team customer list --filter name_exact=Acme --jmespath '[0]'
 ```
 
+In table and tsv output the result is shown by its own shape. A single value, or a list of
+them, prints one per line with strings unquoted, so `--jmespath '[0].uuid'` gives a bare UUID
+a shell can capture. A projection such as `[].{name: name, state: state}` is tabulated by its
+own keys (in alphabetical order), and a filter that leaves whole rows, such as
+`[?state=='OK']`, keeps the resource's usual columns.
+
 `--filter` vs `--jmespath`: **`--filter` reduces what's fetched** (server-side, fewer bytes
 over the wire); **`--jmespath` reshapes what's already fetched** (client-side, arbitrary
 transforms). They're complementary — filter to cut the data down, then JMESPath to shape it:

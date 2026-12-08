@@ -185,7 +185,7 @@ async fn invalid_jmespath_expression_fails_fast_without_waiting_out_the_timeout(
     .await
     .unwrap_err();
 
-    assert!(err.to_string().contains("invalid --query expression"));
+    assert!(err.to_string().contains("invalid --jmespath expression"));
 }
 
 #[tokio::test]

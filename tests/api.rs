@@ -163,7 +163,7 @@ async fn an_invalid_jmespath_expression_is_a_clear_error() {
     .await
     .unwrap_err();
 
-    assert!(err.to_string().contains("invalid --query expression"));
+    assert!(err.to_string().contains("invalid --jmespath expression"));
 }
 
 #[tokio::test]
