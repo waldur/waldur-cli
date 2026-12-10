@@ -184,16 +184,10 @@ pub struct OfferingListArgs {
             ["-created",
             "-name",
             "-state",
-            "-total_cost",
-            "-total_cost_estimated",
-            "-total_customers",
             "-type",
             "created",
             "name",
             "state",
-            "total_cost",
-            "total_cost_estimated",
-            "total_customers",
             "type"]
         ),
     )]
