@@ -98,6 +98,7 @@ pub struct ProjectListArgs {
             "customer_grace_period_days",
             "customer_name",
             "customer_native_name",
+            "customer_project_billing_visibility",
             "customer_slug",
             "customer_uuid",
             "description",
