@@ -64,6 +64,20 @@ Two things worth knowing:
 `--http-timeout` is per HTTP request, and is unrelated to `provision`/`terminate`/`wait`'s own
 `--timeout`, which bounds a whole poll-until-done operation made of many requests.
 
+## Proxies
+
+Requests go through the proxy named by the usual environment variables: `HTTPS_PROXY`,
+`HTTP_PROXY` or `ALL_PROXY`, with `NO_PROXY` listing the hosts to reach directly. An HTTP or a
+SOCKS5 proxy both work:
+
+```bash
+export HTTPS_PROXY=http://proxy.example.org:3128
+export HTTPS_PROXY=socks5h://localhost:1080   # an SSH tunnel: ssh -D 1080 jump-host
+```
+
+With `socks5h://` the proxy resolves the API's host name, which is what you want when only the
+far side of the tunnel can resolve it; `socks5://` resolves it locally.
+
 ## Debugging (`--debug`)
 
 `--debug` prints one line per HTTP request to stderr — method, URL, status, timing — as each
