@@ -23,7 +23,7 @@ jmespath = "0.5"
 # schema is fully dereferenced/self-contained at generation time.
 jsonschema = { version = "0.48", default-features = false }
 open = "5.4.0"
-reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "socks"] }
 # `query` is a feature in 0.5 (it wasn't in 0.4) and enables reqwest's own --
 # pagination.rs builds each page request with `.query(&params)`.
 reqwest-middleware = { version = "0.5", features = ["query"] }
