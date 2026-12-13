@@ -6569,6 +6569,14 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "string"
             },
             {
+              "key": "role",
+              "type": "string"
+            },
+            {
+              "key": "role_scope_uuid",
+              "type": "string"
+            },
+            {
               "key": "user_keyword",
               "type": "string"
             },

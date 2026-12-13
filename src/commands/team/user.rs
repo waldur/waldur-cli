@@ -24,6 +24,8 @@ const FILTER_SPEC: &[(&str, crate::filter::FilterKind)] = &[
     ("project_uuid", crate::filter::FilterKind::Str),
     ("query", crate::filter::FilterKind::Str),
     ("registration_method", crate::filter::FilterKind::Str),
+    ("role", crate::filter::FilterKind::Str),
+    ("role_scope_uuid", crate::filter::FilterKind::Str),
     ("user_keyword", crate::filter::FilterKind::Str),
     ("username", crate::filter::FilterKind::Str),
     ("username_list", crate::filter::FilterKind::Str),
