@@ -7484,6 +7484,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "boolean"
             },
             {
+              "key": "user_uses_offering",
+              "type": "boolean"
+            },
+            {
               "key": "uuid_list",
               "type": "string"
             }
@@ -7587,6 +7591,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "url",
             "user_has_consent",
             "user_has_offering_user",
+            "user_uses_offering",
             "uuid",
             "vendor_details"
           ]

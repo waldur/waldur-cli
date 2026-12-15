@@ -45,6 +45,7 @@ const FILTER_SPEC: &[(&str, crate::filter::FilterKind)] = &[
     ("type", crate::filter::FilterKind::Str),
     ("user_has_consent", crate::filter::FilterKind::Bool),
     ("user_has_offering_user", crate::filter::FilterKind::Bool),
+    ("user_uses_offering", crate::filter::FilterKind::Bool),
     ("uuid_list", crate::filter::FilterKind::Str),
 ];
 ///Marketplace offerings (public)
@@ -170,6 +171,7 @@ pub struct OfferingListArgs {
             "url",
             "user_has_consent",
             "user_has_offering_user",
+            "user_uses_offering",
             "uuid",
             "vendor_details"]
         ),
