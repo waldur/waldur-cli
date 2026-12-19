@@ -130,6 +130,7 @@ pub struct ResourceListArgs {
             "customer_name",
             "customer_slug",
             "customer_uuid",
+            "delivery_problems",
             "description",
             "display_limits",
             "downscaled",

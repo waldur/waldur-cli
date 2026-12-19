@@ -7885,6 +7885,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "customer_name",
             "customer_slug",
             "customer_uuid",
+            "delivery_problems",
             "description",
             "display_limits",
             "downscaled",
