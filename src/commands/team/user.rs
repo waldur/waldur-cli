@@ -80,6 +80,7 @@ pub struct UserListArgs {
             "birth_date",
             "can_use_personal_access_tokens",
             "civil_number",
+            "cookie_consent",
             "country_of_residence",
             "date_joined",
             "deactivation_reason",
