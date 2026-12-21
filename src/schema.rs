@@ -5542,7 +5542,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             },
             {
               "key": "has_resources",
-              "type": "string"
+              "type": "boolean"
             },
             {
               "key": "is_call_managing_organization",

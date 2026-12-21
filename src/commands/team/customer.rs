@@ -12,7 +12,7 @@ const FILTER_SPEC: &[(&str, crate::filter::FilterKind)] = &[
     ("contact_details", crate::filter::FilterKind::Str),
     ("current_user_has_project_create_permission", crate::filter::FilterKind::Bool),
     ("current_user_has_role", crate::filter::FilterKind::Str),
-    ("has_resources", crate::filter::FilterKind::Str),
+    ("has_resources", crate::filter::FilterKind::Bool),
     ("is_call_managing_organization", crate::filter::FilterKind::Bool),
     ("is_service_provider", crate::filter::FilterKind::Bool),
     ("name", crate::filter::FilterKind::Str),
