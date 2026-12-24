@@ -59,8 +59,8 @@ const SET_OPTION_SECRET_SKELETON: &str = "{\n  \"option_name\": \"\",\n  \"value
 const SET_OPTION_SECRET_REQUEST_SCHEMA: &str = "{\"properties\":{\"option_name\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"option_name\",\"value\"],\"type\":\"object\"}";
 const SET_SPENDING_LIMITS_SKELETON: &str = "{\n  \"spending_limits\": {}\n}";
 const SET_SPENDING_LIMITS_REQUEST_SCHEMA: &str = "{\"properties\":{\"spending_limits\":{\"type\":\"object\"}},\"required\":[\"spending_limits\"],\"type\":\"object\"}";
-const SWITCH_RELEASE_SKELETON: &str = "{\n  \"release_version\": \"\",\n  \"request_comment\": null\n}";
-const SWITCH_RELEASE_REQUEST_SCHEMA: &str = "{\"properties\":{\"release_version\":{\"type\":\"string\"},\"request_comment\":{\"type\":\"string\"}},\"required\":[\"release_version\"],\"type\":\"object\"}";
+const SWITCH_RELEASE_SKELETON: &str = "{\n  \"accepting_terms_of_service\": null,\n  \"release_version\": \"\",\n  \"request_comment\": null\n}";
+const SWITCH_RELEASE_REQUEST_SCHEMA: &str = "{\"properties\":{\"accepting_terms_of_service\":{\"type\":\"boolean\"},\"release_version\":{\"type\":\"string\"},\"request_comment\":{\"type\":\"string\"}},\"required\":[\"release_version\"],\"type\":\"object\"}";
 ///Marketplace resources (provision/terminate any offering)
 #[derive(clap::Subcommand, Debug)]
 pub enum ResourceCommand {

@@ -8494,6 +8494,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "switch-release"
       ],
       "request_skeleton": {
+        "accepting_terms_of_service": null,
         "release_version": "",
         "request_comment": null
       },

@@ -22,7 +22,7 @@ waldur-cli marketplace resource switch-release --generate-skeleton
 ```
 
 ```bash
-waldur-cli marketplace resource switch-release <uuid> --request '{"release_version":"","request_comment":null}'
+waldur-cli marketplace resource switch-release <uuid> --request '{"accepting_terms_of_service":null,"release_version":"","request_comment":null}'
 ```
 
 ## Global options
