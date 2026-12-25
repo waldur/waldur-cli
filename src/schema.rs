@@ -7684,6 +7684,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
           "type": "KEY=VALUE",
           "valid_keys": [
             {
+              "key": "award_call_uuid",
+              "type": "string"
+            },
+            {
               "key": "backend_id",
               "type": "string"
             },
@@ -7712,8 +7716,16 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "boolean"
             },
             {
+              "key": "effective_end_date_before",
+              "type": "string"
+            },
+            {
               "key": "flavor_name",
               "type": "string"
+            },
+            {
+              "key": "from_award",
+              "type": "boolean"
             },
             {
               "key": "has_terminate_date",
@@ -7870,6 +7882,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "api_key_counts",
             "attributes",
             "available_actions",
+            "award",
             "backend_id",
             "backend_metadata",
             "can_terminate",

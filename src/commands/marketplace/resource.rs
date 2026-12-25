@@ -4,6 +4,7 @@
 use anyhow::Context;
 const COLUMNS: &[&str; 4usize] = &["uuid", "name", "offering_name", "state"];
 const FILTER_SPEC: &[(&str, crate::filter::FilterKind)] = &[
+    ("award_call_uuid", crate::filter::FilterKind::Str),
     ("backend_id", crate::filter::FilterKind::Str),
     ("category_uuid", crate::filter::FilterKind::Str),
     ("created", crate::filter::FilterKind::Str),
@@ -11,7 +12,9 @@ const FILTER_SPEC: &[(&str, crate::filter::FilterKind)] = &[
     ("customer", crate::filter::FilterKind::Str),
     ("customer_uuid", crate::filter::FilterKind::Str),
     ("downscaled", crate::filter::FilterKind::Bool),
+    ("effective_end_date_before", crate::filter::FilterKind::Str),
     ("flavor_name", crate::filter::FilterKind::Str),
+    ("from_award", crate::filter::FilterKind::Bool),
     ("has_terminate_date", crate::filter::FilterKind::Bool),
     ("image_name", crate::filter::FilterKind::Str),
     ("is_attached", crate::filter::FilterKind::Bool),
@@ -117,6 +120,7 @@ pub struct ResourceListArgs {
             ["api_key_counts",
             "attributes",
             "available_actions",
+            "award",
             "backend_id",
             "backend_metadata",
             "can_terminate",
