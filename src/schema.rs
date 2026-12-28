@@ -6130,6 +6130,10 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
               "type": "string"
             },
             {
+              "key": "staff_notes",
+              "type": "string"
+            },
+            {
               "key": "start_date_after",
               "type": "string"
             },
@@ -6207,6 +6211,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "slug",
             "staff_notes",
             "start_date",
+            "team",
             "termination_metadata",
             "type",
             "type_name",
