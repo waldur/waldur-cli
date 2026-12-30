@@ -57,6 +57,7 @@ pub struct FlavorListArgs {
             "disk",
             "display_name",
             "name",
+            "pci_aliases",
             "ram",
             "settings",
             "url",

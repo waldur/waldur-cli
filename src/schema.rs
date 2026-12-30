@@ -5280,6 +5280,7 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "disk",
             "display_name",
             "name",
+            "pci_aliases",
             "ram",
             "settings",
             "url",
