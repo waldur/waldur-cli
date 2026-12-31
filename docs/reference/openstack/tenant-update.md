@@ -26,7 +26,7 @@ waldur-cli openstack tenant update --generate-skeleton
 Then fill it in and submit (only the fields you're changing need a value -- `null` fields in the template are omitted, not sent literally):
 
 ```bash
-waldur-cli openstack tenant update <uuid> --request '{"availability_zone":null,"default_volume_type_name":null,"description":null,"name":"","security_groups":null,"skip_creation_of_default_router":null,"skip_creation_of_default_subnet":null}'
+waldur-cli openstack tenant update <uuid> --request '{"availability_zone":null,"default_volume_type_name":null,"description":null,"name":"","skip_creation_of_default_router":null,"skip_creation_of_default_subnet":null}'
 ```
 
 ## Global options
