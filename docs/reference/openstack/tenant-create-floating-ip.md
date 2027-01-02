@@ -22,7 +22,7 @@ waldur-cli openstack tenant create-floating-ip --generate-skeleton
 ```
 
 ```bash
-waldur-cli openstack tenant create-floating-ip <uuid> --request '{"router":null}'
+waldur-cli openstack tenant create-floating-ip <uuid> --request '{"dns_domain":null,"dns_name":null,"router":null}'
 ```
 
 ## Global options

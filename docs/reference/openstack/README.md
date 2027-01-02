@@ -113,10 +113,12 @@
 - [provision](./tenant-provision.md)
 - [terminate](./tenant-terminate.md)
 - [wait](./tenant-wait.md)
+- [create-dns-zone](./tenant-create-dns-zone.md)
 - [create-floating-ip](./tenant-create-floating-ip.md)
 - [create-network](./tenant-create-network.md)
 - [create-security-group](./tenant-create-security-group.md)
 - [create-server-group](./tenant-create-server-group.md)
+- [pull-dns-zones](./tenant-pull-dns-zones.md)
 - [set-ok](./tenant-set-ok.md)
 - [unlink](./tenant-unlink.md)
 

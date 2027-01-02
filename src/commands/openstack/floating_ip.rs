@@ -84,6 +84,8 @@ pub struct FloatingIpListArgs {
             "customer_native_name",
             "customer_uuid",
             "description",
+            "dns_domain",
+            "dns_name",
             "error_message",
             "error_traceback",
             "external_address",

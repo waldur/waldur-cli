@@ -407,6 +407,64 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
       "type": "terminate"
     },
     {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/create_dns_zone/",
+      "description": "Create dns zone openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid of the resource (required unless --generate-skeleton)",
+          "name": "uuid",
+          "positional": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Request body as inline JSON",
+          "name": "--request",
+          "type": "json"
+        },
+        {
+          "description": "Read the request body from a JSON or YAML file",
+          "name": "--request-file",
+          "type": "path"
+        },
+        {
+          "description": "Print a fillable request-body template and exit",
+          "name": "--generate-skeleton",
+          "type": "enum",
+          "valid_values": [
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "create-dns-zone"
+      ],
+      "request_skeleton": {
+        "description": null,
+        "email": null,
+        "name": "",
+        "ttl": null
+      },
+      "type": "action"
+    },
+    {
       "api_endpoint": "/api/openstack-tenants/{uuid}/create_floating_ip/",
       "description": "Create floating ip openstack tenants",
       "http_method": "POST",
@@ -457,6 +515,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "create-floating-ip"
       ],
       "request_skeleton": {
+        "dns_domain": null,
+        "dns_name": null,
         "router": null
       },
       "type": "action"
@@ -640,6 +700,40 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
         "name": "",
         "policy": null
       },
+      "type": "action"
+    },
+    {
+      "api_endpoint": "/api/openstack-tenants/{uuid}/pull_dns_zones/",
+      "description": "Pull dns zones openstack tenants",
+      "http_method": "POST",
+      "parameters": [
+        {
+          "description": "uuid(s) to operate on; omit to read them from stdin, one per line",
+          "name": "uuid",
+          "positional": true,
+          "repeatable": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "description": "Output format",
+          "global": true,
+          "name": "--format",
+          "type": "string",
+          "valid_values": [
+            "table",
+            "json",
+            "tsv",
+            "toon",
+            "ndjson"
+          ]
+        }
+      ],
+      "path": [
+        "openstack",
+        "tenant",
+        "pull-dns-zones"
+      ],
       "type": "action"
     },
     {
@@ -3585,6 +3679,8 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "customer_native_name",
             "customer_uuid",
             "description",
+            "dns_domain",
+            "dns_name",
             "error_message",
             "error_traceback",
             "external_address",
@@ -9714,10 +9810,12 @@ pub const CLI_SCHEMA_JSON: &str = r###"{
             "update",
             "provision",
             "terminate",
+            "create-dns-zone",
             "create-floating-ip",
             "create-network",
             "create-security-group",
             "create-server-group",
+            "pull-dns-zones",
             "set-ok",
             "unlink"
           ]
